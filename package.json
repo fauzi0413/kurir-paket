@@ -1,0 +1,19 @@
+{
+  "name": "warehouse-express-3d",
+  "version": "1.0.0",
+  "description": "Warehouse Express 3D - All-in-One Game & Server Runner",
+  "main": "run.js",
+  "scripts": {
+    "start": "node run.js",
+    "dev": "node run.js"
+  },
+  "keywords": [
+    "game",
+    "threejs",
+    "courier",
+    "simulation"
+  ],
+  "author": "Fauzi",
+  "license": "MIT"
+}
+
