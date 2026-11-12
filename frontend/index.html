@@ -199,92 +199,92 @@
   </div>
 
   <!-- START / LEVEL TRANSITION MODAL + LEFT LEVEL TRACK MAP PANEL -->
-  <div id="modal-screen" class="fixed inset-0 z-40 flex items-center justify-center p-3 sm:p-5 bg-black/80 backdrop-blur-md">
-    <div class="w-full max-w-5xl max-h-[94vh] flex flex-col lg:flex-row items-stretch justify-center gap-4 lg:gap-5">
+  <div id="modal-screen" class="fixed inset-0 z-40 flex items-center justify-center p-3 sm:p-5 md:p-6 bg-black/85 backdrop-blur-md">
+    <div class="w-full max-w-[1240px] xl:max-w-[1360px] 2xl:max-w-[1440px] max-h-[92vh] flex flex-col lg:flex-row items-stretch justify-center gap-5 lg:gap-6">
 
       <!-- BAGIAN KIRI DI LUAR MODAL UTAMA: MAPS LEVEL TRACK -->
-      <aside id="level-track-panel" class="glass-card w-full lg:w-[350px] xl:w-[370px] max-h-[38vh] lg:max-h-[88vh] rounded-3xl p-4 sm:p-5 flex flex-col border-cyan-500/40 shadow-2xl shrink-0 relative overflow-hidden order-2 lg:order-1">
+      <aside id="level-track-panel" class="glass-card w-full lg:w-[480px] xl:w-[530px] 2xl:w-[570px] max-h-[46vh] lg:max-h-[88vh] rounded-3xl p-4 sm:p-5 md:p-6 flex flex-col border-cyan-500/40 shadow-2xl shrink-0 relative overflow-hidden order-2 lg:order-1">
         <!-- Header Peta Jalur -->
-        <div class="flex items-center justify-between pb-3 border-b border-slate-800/90 shrink-0">
-          <div class="flex items-center gap-2.5">
-            <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-cyan-500 to-blue-600 flex items-center justify-center text-white text-sm shadow-lg shadow-cyan-500/30">
+        <div class="flex items-center justify-between pb-3.5 border-b border-slate-800/90 shrink-0">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-cyan-500 to-blue-600 flex items-center justify-center text-white text-base shadow-lg shadow-cyan-500/40">
               <i class="fa-solid fa-map-location-dot"></i>
             </div>
             <div class="text-left">
-              <h2 class="text-xs sm:text-sm font-black text-white tracking-wide uppercase flex items-center gap-1.5">
+              <h2 class="text-sm sm:text-base font-black text-white tracking-wide uppercase flex items-center gap-2">
                 <span>Peta Jalur Ekspedisi</span>
               </h2>
-              <p class="text-[10px] text-slate-400">Klik node terbuka untuk pindah level</p>
+              <p class="text-[11px] text-slate-400">Klik node terbuka untuk memilih & pindah level</p>
             </div>
           </div>
           <div class="text-right">
-            <span id="track-highest-badge" class="px-2.5 py-1 rounded-full text-[10px] font-black bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 font-mono">
+            <span id="track-highest-badge" class="px-3 py-1 rounded-full text-xs font-black bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 font-mono shadow-sm">
               LVL 1
             </span>
           </div>
         </div>
 
         <!-- Ringkasan Progres Bintang & Distrik -->
-        <div class="grid grid-cols-3 gap-2 my-2.5 shrink-0">
-          <div class="px-2.5 py-1.5 rounded-xl bg-slate-900/90 border border-slate-800/90 flex items-center gap-2">
-            <i class="fa-solid fa-flag-checkered text-emerald-400 text-xs"></i>
-            <div class="text-left">
-              <span class="text-[8px] uppercase font-bold text-slate-400 block leading-none">Tuntas</span>
-              <span id="track-completed-count" class="text-xs font-black text-emerald-400 font-mono">0 Level</span>
+        <div class="grid grid-cols-3 gap-2.5 my-3 shrink-0">
+          <div class="px-3 py-2 rounded-2xl bg-slate-900/90 border border-slate-800/90 flex items-center gap-2.5 shadow-sm">
+            <i class="fa-solid fa-flag-checkered text-emerald-400 text-sm"></i>
+            <div class="text-left min-w-0">
+              <span class="text-[9px] uppercase font-bold text-slate-400 block leading-none">Tuntas</span>
+              <span id="track-completed-count" class="text-xs sm:text-sm font-black text-emerald-400 font-mono truncate block">0 Level</span>
             </div>
           </div>
-          <div class="px-2.5 py-1.5 rounded-xl bg-slate-900/90 border border-slate-800/90 flex items-center gap-2">
-            <i class="fa-solid fa-star text-amber-400 text-xs"></i>
-            <div class="text-left">
-              <span class="text-[8px] uppercase font-bold text-slate-400 block leading-none">Bintang</span>
-              <span id="track-total-stars" class="text-xs font-black text-amber-400 font-mono">0 ★</span>
+          <div class="px-3 py-2 rounded-2xl bg-slate-900/90 border border-slate-800/90 flex items-center gap-2.5 shadow-sm">
+            <i class="fa-solid fa-star text-amber-400 text-sm"></i>
+            <div class="text-left min-w-0">
+              <span class="text-[9px] uppercase font-bold text-slate-400 block leading-none">Bintang</span>
+              <span id="track-total-stars" class="text-xs sm:text-sm font-black text-amber-400 font-mono truncate block">0 ★</span>
             </div>
           </div>
-          <div class="px-2.5 py-1.5 rounded-xl bg-slate-900/90 border border-slate-800/90 flex items-center gap-2">
-            <i class="fa-solid fa-truck-fast text-cyan-400 text-xs"></i>
-            <div class="text-left">
-              <span class="text-[8px] uppercase font-bold text-slate-400 block leading-none">Posisi</span>
-              <span id="track-active-pos" class="text-xs font-black text-cyan-300 font-mono">Lvl 1</span>
+          <div class="px-3 py-2 rounded-2xl bg-slate-900/90 border border-slate-800/90 flex items-center gap-2.5 shadow-sm">
+            <i class="fa-solid fa-truck-fast text-cyan-400 text-sm"></i>
+            <div class="text-left min-w-0">
+              <span class="text-[9px] uppercase font-bold text-slate-400 block leading-none">Posisi</span>
+              <span id="track-active-pos" class="text-xs sm:text-sm font-black text-cyan-300 font-mono truncate block">Lvl 1</span>
             </div>
           </div>
         </div>
 
         <!-- Viewport Scrollable Peta Jalur (Winding Road) -->
-        <div id="level-track-scroll" class="flex-1 min-h-0 overflow-y-auto custom-scrollbar rounded-2xl map-grid-bg border border-slate-800/90 relative p-3">
+        <div id="level-track-scroll" class="flex-1 min-h-0 overflow-y-auto custom-scrollbar rounded-2xl map-grid-bg border border-slate-800/90 relative p-3 sm:p-4">
           <div id="level-track-canvas" class="relative w-full mx-auto">
             <!-- SVG Road Connectors & Level Nodes di-render otomatis via JS renderLevelTrackMap() -->
           </div>
         </div>
 
         <!-- Footer Control Bar (Di Luar Maps) -->
-        <div class="pt-3 mt-2 border-t border-slate-800/80 flex flex-col gap-2 shrink-0">
+        <div class="pt-3.5 mt-2 border-t border-slate-800/80 flex flex-col gap-2.5 shrink-0">
           <!-- Dua Tombol Aksi Sejajar: Level Terakhir & Lokasi Kurir -->
-          <div class="grid grid-cols-2 gap-2">
+          <div class="grid grid-cols-2 gap-2.5">
             <!-- Tombol Level Aktif Terakhir -->
-            <button id="btn-jump-latest-level" type="button" class="py-2.5 px-3 rounded-xl bg-gradient-to-r from-amber-500/20 to-orange-500/20 hover:from-amber-500/35 hover:to-orange-500/35 text-amber-300 hover:text-amber-200 border border-amber-500/50 hover:border-amber-400 font-bold text-xs flex items-center justify-center gap-1.5 transition-all cursor-pointer shadow-lg shadow-amber-950/40 active:scale-95" title="Lompat dan pilih level aktif terakhir yang sudah terbuka">
+            <button id="btn-jump-latest-level" type="button" class="py-2.5 sm:py-3 px-3.5 rounded-2xl bg-gradient-to-r from-amber-500/20 to-orange-500/20 hover:from-amber-500/35 hover:to-orange-500/35 text-amber-300 hover:text-amber-200 border border-amber-500/50 hover:border-amber-400 font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all cursor-pointer shadow-lg shadow-amber-950/40 active:scale-95" title="Lompat dan pilih level aktif terakhir yang sudah terbuka">
               <i class="fa-solid fa-flag-checkered text-amber-400"></i>
               <span class="whitespace-nowrap">Level Terakhir</span>
-              <span id="btn-latest-lvl-label" class="px-1.5 py-0.5 rounded-md bg-amber-500/30 text-amber-200 font-mono text-[10px] font-black">Lvl 1</span>
+              <span id="btn-latest-lvl-label" class="px-2 py-0.5 rounded-lg bg-amber-500/30 text-amber-200 font-mono text-[11px] font-black">Lvl 1</span>
             </button>
 
             <!-- Tombol Lokasi Kurir -->
-            <button id="btn-center-track" type="button" class="py-2.5 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-cyan-300 hover:text-cyan-200 border border-cyan-500/40 hover:border-cyan-400 font-bold text-xs flex items-center justify-center gap-1.5 transition-all cursor-pointer shadow-lg shadow-cyan-950/40 active:scale-95" title="Fokuskan tampilan ke posisi kurir saat ini">
+            <button id="btn-center-track" type="button" class="py-2.5 sm:py-3 px-3.5 rounded-2xl bg-slate-800/90 hover:bg-slate-700/90 text-cyan-300 hover:text-cyan-200 border border-cyan-500/40 hover:border-cyan-400 font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all cursor-pointer shadow-lg shadow-cyan-950/40 active:scale-95" title="Fokuskan tampilan ke posisi kurir saat ini">
               <i class="fa-solid fa-location-crosshairs text-cyan-400"></i>
               <span class="whitespace-nowrap">Lokasi Kurir</span>
             </button>
           </div>
 
           <!-- Keterangan Legend Status -->
-          <div class="flex items-center justify-between px-1 text-[10px] text-slate-400">
-            <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-emerald-400 inline-block"></span> Selesai</span>
-            <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-cyan-400 inline-block animate-ping"></span> Aktif</span>
-            <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-slate-600 inline-block"></span> Terkunci</span>
+          <div class="flex items-center justify-between px-1.5 text-[11px] text-slate-400">
+            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-emerald-400 inline-block shadow-sm shadow-emerald-400/50"></span> Selesai</span>
+            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-cyan-400 inline-block animate-ping shadow-sm shadow-cyan-400/50"></span> Aktif</span>
+            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-slate-600 inline-block"></span> Terkunci</span>
           </div>
         </div>
       </aside>
 
       <!-- BAGIAN KANAN: MODAL UTAMA WAREHOUSE EXPRESS 3D -->
-      <div class="glass-card w-full max-w-lg max-h-[54vh] lg:max-h-[88vh] overflow-y-auto custom-scrollbar rounded-3xl p-5 sm:p-6 md:p-8 text-center relative border-cyan-500/40 shadow-2xl flex flex-col justify-between order-1 lg:order-2">
+      <div class="glass-card flex-1 min-w-[320px] max-w-2xl max-h-[54vh] lg:max-h-[88vh] overflow-y-auto custom-scrollbar rounded-3xl p-6 sm:p-7 md:p-8 text-center relative border-cyan-500/40 shadow-2xl flex flex-col justify-between order-1 lg:order-2">
         <div>
           <div class="w-16 h-16 rounded-2xl bg-gradient-to-tr from-cyan-600 to-indigo-600 mx-auto flex items-center justify-center text-white text-2xl shadow-xl shadow-cyan-500/30 mb-4">
             <i id="modal-header-icon" class="fa-solid fa-truck-fast"></i>
@@ -2050,15 +2050,20 @@
       const latestLvlBtnLabel = document.getElementById('btn-latest-lvl-label');
       if (latestLvlBtnLabel) latestLvlBtnLabel.innerText = `Lvl ${highestLvl}`;
 
-      // Konfigurasi Geometri Winding Track (Dari Bawah = Level 1 ke Atas = Level Tinggi)
-      const rowHeight = 86;
-      const topPadding = 54;
-      const bottomPadding = 54;
-      const totalHeight = totalNodesToShow * rowHeight + topPadding + bottomPadding;
-      const width = 300;
+      // Konfigurasi Geometri Winding Track Responsif & Luas
+      const scrollContainer = document.getElementById('level-track-scroll');
+      const containerClientWidth = scrollContainer ? scrollContainer.clientWidth : 460;
+      const width = Math.max(340, Math.min(480, (containerClientWidth > 0 ? containerClientWidth - 28 : 460)));
 
-      // Pola zig-zag berkelok 4 titik
-      const xPattern = [64, 150, 236, 150];
+      const rowHeight = 104;
+      const topPadding = 64;
+      const bottomPadding = 64;
+      const totalHeight = totalNodesToShow * rowHeight + topPadding + bottomPadding;
+
+      // Geometri S-Curve berkelok luas dengan 2 kolom bergantian
+      const xLeft = Math.round(width * 0.20);
+      const xRight = Math.round(width * 0.80);
+      const cardWidth = Math.max(180, Math.min(250, width - xLeft - 60));
 
       canvasEl.style.height = `${totalHeight}px`;
       canvasEl.style.width = `${width}px`;
@@ -2068,7 +2073,8 @@
         // Level 1 di paling bawah, Level semakin tinggi semakin ke atas
         const idxFromTop = totalNodesToShow - lvl;
         const y = topPadding + idxFromTop * rowHeight;
-        const x = xPattern[(lvl - 1) % xPattern.length];
+        const isLeft = (lvl % 2 === 1);
+        const x = isLeft ? xLeft : xRight;
         const biome = BIOMES[(lvl - 1) % BIOMES.length];
         const quota = Math.max(2, Math.round((4 + Math.floor((lvl - 1) * 1.1) + Math.floor((lvl - 1) / 4)) * 0.4));
         const status = lvl < highestLvl ? 'completed' : (lvl === highestLvl ? 'unlocked' : 'locked');
@@ -2079,6 +2085,7 @@
           lvl,
           x,
           y,
+          isLeft,
           biome,
           quota,
           status,
@@ -2095,30 +2102,33 @@
         const midY = (curr.y + next.y) / 2;
         const pathData = `M ${curr.x} ${curr.y} C ${curr.x} ${midY}, ${next.x} ${midY}, ${next.x} ${next.y}`;
 
-        // Aspal dasar (Roadbed)
-        svgPaths += `<path d="${pathData}" fill="none" stroke="rgba(15, 23, 42, 0.9)" stroke-width="14" stroke-linecap="round" />`;
+        // Aspal tebal dasar (Outer Roadbed)
+        svgPaths += `<path d="${pathData}" fill="none" stroke="rgba(15, 23, 42, 0.95)" stroke-width="24" stroke-linecap="round" />`;
+        // Aspal halus (Inner Road)
+        svgPaths += `<path d="${pathData}" fill="none" stroke="rgba(30, 41, 59, 0.9)" stroke-width="18" stroke-linecap="round" />`;
 
         if (next.lvl <= highestLvl) {
-          // Jalur yang sudah terbuka / dilewati (Hijau Emerald / Cyan)
-          const strokeCol = next.lvl === activeLvl ? '#22d3ee' : '#10b981';
-          svgPaths += `<path d="${pathData}" fill="none" stroke="${strokeCol}" stroke-width="5" stroke-linecap="round" opacity="0.9" />`;
-          svgPaths += `<path d="${pathData}" fill="none" stroke="#ffffff" stroke-width="1.5" stroke-dasharray="4 6" stroke-linecap="round" opacity="0.65" />`;
+          // Jalur yang sudah terbuka / dilewati
+          const isActiveSegment = next.lvl === activeLvl || curr.lvl === activeLvl;
+          const strokeCol = isActiveSegment ? '#06b6d4' : '#10b981';
+          const glowCol = isActiveSegment ? 'rgba(6, 182, 212, 0.45)' : 'rgba(16, 185, 129, 0.35)';
+
+          svgPaths += `<path d="${pathData}" fill="none" stroke="${glowCol}" stroke-width="12" stroke-linecap="round" />`;
+          svgPaths += `<path d="${pathData}" fill="none" stroke="${strokeCol}" stroke-width="6" stroke-linecap="round" opacity="0.95" />`;
+          // Marka jalan putus-putus dengan animasi aliran dinamis
+          svgPaths += `<path class="animated-road-dash" d="${pathData}" fill="none" stroke="#ffffff" stroke-width="2" stroke-dasharray="5 7" stroke-linecap="round" opacity="0.85" />`;
         } else {
           // Jalur yang masih terkunci (Putus-putus abu gelap)
-          svgPaths += `<path d="${pathData}" fill="none" stroke="#334155" stroke-width="3.5" stroke-dasharray="6 6" stroke-linecap="round" />`;
+          svgPaths += `<path d="${pathData}" fill="none" stroke="#334155" stroke-width="4" stroke-dasharray="6 8" stroke-linecap="round" opacity="0.75" />`;
         }
       }
 
-      // 2. Buat HTML setiap Node Level beserta Kartu Info Mini di Sampingnya
+      // 2. Buat HTML setiap Node Level beserta Kartu Info Luas di Sampingnya
       let nodesHtml = '';
       nodes.forEach(n => {
-        const isLeftNode = n.x <= 150;
-        // Letakkan label di kanan jika node agak di kiri, atau di kiri jika node di kanan
-        const cardAlignStyle = n.x < 120
-          ? `left: ${n.x + 34}px; text-align: left;`
-          : (n.x > 180
-              ? `right: ${width - n.x + 34}px; text-align: right;`
-              : (n.lvl % 2 === 1 ? `left: ${n.x + 34}px; text-align: left;` : `right: ${width - n.x + 34}px; text-align: right;`));
+        const cardAlignStyle = n.isLeft
+          ? `left: ${n.x + 36}px; width: ${cardWidth}px; text-align: left;`
+          : `right: ${width - n.x + 36}px; width: ${cardWidth}px; text-align: right;`;
 
         let nodeCircleClass = '';
         let nodeInnerHtml = '';
@@ -2126,46 +2136,46 @@
         const canSelect = n.lvl <= highestLvl;
 
         if (n.isCurrentSelected) {
-          nodeCircleClass = 'bg-gradient-to-tr from-cyan-500 to-blue-600 border-2 border-white text-white active-node-pulse shadow-xl shadow-cyan-500/50 scale-110';
-          nodeInnerHtml = `<span class="text-xs font-black font-mono">${n.lvl}</span>`;
+          nodeCircleClass = 'bg-gradient-to-tr from-cyan-500 via-blue-500 to-indigo-600 border-2 border-white text-white active-node-pulse active-node-glow scale-110 shadow-2xl shadow-cyan-500/60 ring-4 ring-cyan-400/40';
+          nodeInnerHtml = `<span class="text-sm font-black font-mono">${n.lvl}</span>`;
           const starCount = n.rec ? n.rec.stars : (n.lvl < highestLvl ? 5 : 0);
           statusSubHtml = starCount > 0
-            ? `<span class="text-[9px] font-bold text-amber-400 block">${'★'.repeat(starCount)} • Aktif</span>`
-            : `<span class="text-[9px] font-black text-cyan-300 uppercase tracking-wider block">📍 Posisi Saat Ini</span>`;
+            ? `<div class="flex items-center gap-1.5 mt-1 text-[11px] font-bold text-amber-400 ${n.isLeft ? 'justify-start' : 'justify-end'}"><span class="tracking-widest">${'★'.repeat(starCount)}</span><span class="text-cyan-300 font-mono font-black">• Sedang Aktif</span></div>`
+            : `<div class="flex items-center gap-1.5 mt-1 text-[11px] font-black text-cyan-300 uppercase tracking-wider ${n.isLeft ? 'justify-start' : 'justify-end'}"><span class="w-2 h-2 rounded-full bg-cyan-400 animate-ping shadow-sm"></span><span>Posisi Saat Ini</span></div>`;
         } else if (n.status === 'completed') {
-          nodeCircleClass = 'bg-emerald-600/90 hover:bg-emerald-500 border-2 border-emerald-300 text-white shadow-lg shadow-emerald-950/60 hover:scale-105';
-          nodeInnerHtml = `<i class="fa-solid fa-check text-xs"></i>`;
+          nodeCircleClass = 'bg-gradient-to-tr from-emerald-600 to-teal-500 hover:from-emerald-500 hover:to-teal-400 border-2 border-emerald-300 text-white shadow-lg shadow-emerald-950/60 hover:scale-105';
+          nodeInnerHtml = `<i class="fa-solid fa-check text-sm font-black"></i>`;
           const starCount = n.rec && n.rec.stars ? n.rec.stars : 5;
-          statusSubHtml = `<span class="text-[9px] text-amber-400 font-bold block">${'★'.repeat(starCount)} <span class="text-emerald-300 font-mono">Lulus</span></span>`;
+          statusSubHtml = `<div class="flex items-center gap-1.5 mt-1 text-[11px] text-amber-400 font-bold ${n.isLeft ? 'justify-start' : 'justify-end'}"><span class="tracking-widest">${'★'.repeat(starCount)}</span><span class="text-emerald-300 font-mono font-bold">• Tuntas</span></div>`;
         } else if (n.status === 'unlocked') {
-          nodeCircleClass = 'bg-amber-500/90 hover:bg-amber-400 border-2 border-amber-200 text-slate-950 shadow-lg shadow-amber-950/60 hover:scale-105';
-          nodeInnerHtml = `<span class="text-xs font-black font-mono">${n.lvl}</span>`;
-          statusSubHtml = `<span class="text-[9px] font-bold text-amber-300 block">Terbuka • ${n.quota} Paket</span>`;
+          nodeCircleClass = 'bg-gradient-to-tr from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 border-2 border-amber-200 text-slate-950 shadow-lg shadow-amber-950/60 hover:scale-105';
+          nodeInnerHtml = `<span class="text-sm font-black font-mono">${n.lvl}</span>`;
+          statusSubHtml = `<div class="flex items-center gap-1.5 mt-1 text-[11px] font-bold text-amber-300 ${n.isLeft ? 'justify-start' : 'justify-end'}"><i class="fa-solid fa-box-open text-[11px]"></i><span>Terbuka • ${n.quota} Paket</span></div>`;
         } else {
-          nodeCircleClass = 'bg-slate-800/90 border-2 border-slate-700 text-slate-500 opacity-75 cursor-not-allowed';
-          nodeInnerHtml = `<i class="fa-solid fa-lock text-[10px]"></i>`;
-          statusSubHtml = `<span class="text-[9px] text-slate-500 font-semibold block">Target: ${n.quota} Paket</span>`;
+          nodeCircleClass = 'bg-slate-800/90 border-2 border-slate-700/80 text-slate-500 opacity-60 cursor-not-allowed';
+          nodeInnerHtml = `<i class="fa-solid fa-lock text-xs"></i>`;
+          statusSubHtml = `<div class="flex items-center gap-1.5 mt-1 text-[11px] text-slate-500 font-medium ${n.isLeft ? 'justify-start' : 'justify-end'}"><i class="fa-solid fa-lock text-[10px]"></i><span>Terkunci</span></div>`;
         }
 
         // Indikator Truk Kurir Melayang di Atas Node yang Sedang Aktif
         const truckMarkerHtml = n.isCurrentSelected ? `
-          <div class="absolute -top-8 left-1/2 -translate-x-1/2 z-30 pointer-events-none truck-float">
-            <div class="px-2 py-0.5 rounded-full bg-amber-400 text-slate-950 font-black text-[9px] shadow-lg flex items-center gap-1 whitespace-nowrap border border-white">
-              <i class="fa-solid fa-truck-fast text-[10px]"></i>
+          <div class="absolute -top-9 left-1/2 -translate-x-1/2 z-30 pointer-events-none truck-float">
+            <div class="px-2.5 py-1 rounded-full bg-gradient-to-r from-amber-400 to-orange-400 text-slate-950 font-black text-[10px] shadow-xl flex items-center gap-1.5 whitespace-nowrap border-2 border-white ring-2 ring-amber-500/50">
+              <i class="fa-solid fa-truck-fast text-xs"></i>
               <span>KURIR</span>
             </div>
           </div>
         ` : '';
 
         nodesHtml += `
-          <div id="track-node-${n.lvl}" class="absolute -translate-x-1/2 -translate-y-1/2 z-10 group" style="left: ${n.x}px; top: ${n.y}px;">
+          <div id="track-node-${n.lvl}" class="absolute -translate-x-1/2 -translate-y-1/2 z-20 group" style="left: ${n.x}px; top: ${n.y}px;">
             ${truckMarkerHtml}
             <button
               type="button"
               onclick="selectLevelFromTrack(${n.lvl})"
               ${!canSelect ? 'disabled' : ''}
               title="${canSelect ? `Pilih Level ${n.lvl}: ${n.biome.title}` : `Level ${n.lvl} Belum Terbuka`}"
-              class="w-11 h-11 rounded-2xl flex items-center justify-center transition-all duration-200 ${nodeCircleClass} ${canSelect ? 'cursor-pointer' : 'cursor-not-allowed'}"
+              class="w-12 h-12 sm:w-13 sm:h-13 rounded-2xl flex items-center justify-center transition-all duration-200 ${nodeCircleClass} ${canSelect ? 'cursor-pointer' : 'cursor-not-allowed'}"
             >
               ${nodeInnerHtml}
             </button>
@@ -2173,18 +2183,25 @@
 
           <div
             onclick="${canSelect ? `selectLevelFromTrack(${n.lvl})` : ''}"
-            class="absolute -translate-y-1/2 z-10 w-[124px] p-2 rounded-xl border transition-all ${
+            class="absolute -translate-y-1/2 z-10 p-2.5 sm:p-3 rounded-2xl border transition-all duration-200 ${
               n.isCurrentSelected
-                ? 'bg-cyan-950/90 border-cyan-400/80 shadow-lg shadow-cyan-950/50'
+                ? 'bg-gradient-to-r from-cyan-950/95 to-slate-900/95 border-cyan-400/90 shadow-xl shadow-cyan-950/60 ring-2 ring-cyan-500/30'
                 : canSelect
-                ? 'bg-slate-900/85 hover:bg-slate-800/90 border-slate-700/80 cursor-pointer'
-                : 'bg-slate-950/65 border-slate-800/60 opacity-60'
+                ? 'bg-slate-900/90 hover:bg-slate-800/95 border-slate-700/80 hover:border-slate-500 cursor-pointer shadow-lg hover:shadow-cyan-950/30 hover:scale-[1.02]'
+                : 'bg-slate-950/70 border-slate-800/50 opacity-60'
             }"
             style="top: ${n.y}px; ${cardAlignStyle}"
           >
-            <div class="flex items-center gap-1 ${ cardAlignStyle.includes('right:') ? 'justify-end' : 'justify-start' }">
-              <span class="text-[9px] font-black font-mono px-1.5 py-0.2 rounded ${n.biome.badgeClass} border">L${n.lvl}</span>
-              <span class="text-[10px] font-extrabold text-white truncate">${n.biome.title}</span>
+            <div class="flex items-center gap-2 mb-0.5 ${n.isLeft ? 'flex-row text-left' : 'flex-row-reverse text-right'}">
+              <div class="w-7 h-7 rounded-lg flex items-center justify-center text-xs shrink-0 ${n.biome.badgeClass} border shadow-sm">
+                <i class="fa-solid ${n.biome.icon || 'fa-map-pin'}"></i>
+              </div>
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center gap-1.5 ${n.isLeft ? 'justify-start' : 'justify-end'}">
+                  <span class="text-[10px] font-black font-mono px-1.5 py-0.5 rounded ${n.biome.badgeClass} border shadow-sm">L${n.lvl}</span>
+                  <span class="text-xs sm:text-[13px] font-extrabold text-white truncate block">${n.biome.title}</span>
+                </div>
+              </div>
             </div>
             ${statusSubHtml}
           </div>
@@ -5471,6 +5488,9 @@
       camera.bottom = -v;
       camera.updateProjectionMatrix();
       renderer.setSize(window.innerWidth, window.innerHeight);
+      if (modalScreen && !modalScreen.classList.contains('hidden')) {
+        renderLevelTrackMap(false);
+      }
     });
 
     const btnOpenShopStart = document.getElementById('btn-open-shop-start');
