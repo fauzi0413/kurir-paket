@@ -2,7 +2,7 @@ version: '3.8'
 
 services:
   # =========================================================================
-  # 1. Backend Game Server (Go / Node.js)
+  # 1. Backend Game Server (Golang)
   # =========================================================================
   backend:
     build:
@@ -10,6 +10,8 @@ services:
       dockerfile: Dockerfile
     container_name: kurir_paket_backend
     restart: unless-stopped
+    env_file:
+      - ./backend/.env
     ports:
       - "8080:8080"
     environment:
@@ -34,6 +36,8 @@ services:
       dockerfile: Dockerfile
     container_name: kurir_paket_frontend
     restart: unless-stopped
+    env_file:
+      - ./frontend/.env
     ports:
       - "80:80"
       - "3000:80"

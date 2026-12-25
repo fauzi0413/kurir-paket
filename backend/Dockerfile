@@ -4,7 +4,7 @@
 # =========================================================================
 
 # Stage 1: Build binary Go
-FROM golang:1.20-alpine AS builder
+FROM golang:1.25-alpine AS builder
 
 WORKDIR /build
 

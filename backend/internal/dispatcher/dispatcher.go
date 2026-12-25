@@ -6,53 +6,54 @@ import (
 	"time"
 )
 
-// Dispatcher mengelola penugasan rumah target secara thread-safe tanpa duplikasi beruntun
+// Dispatcher mengelola penugasan rumah target secara thread-safe per akun pemain tanpa duplikasi beruntun
 type Dispatcher struct {
-	mu                   sync.Mutex
-	lastDeliveredHouseID int
-	rng                  *rand.Rand
+	mu                    sync.Mutex
+	lastDeliveredByPlayer map[string]int
+	rng                   *rand.Rand
 }
 
 // NewDispatcher menginisialisasi dispatcher baru
 func NewDispatcher() *Dispatcher {
 	return &Dispatcher{
-		lastDeliveredHouseID: -1,
-		rng:                  rand.New(rand.NewSource(time.Now().UnixNano())),
+		lastDeliveredByPlayer: make(map[string]int),
+		rng:                   rand.New(rand.NewSource(time.Now().UnixNano())),
 	}
 }
 
-// NextTargetHouse memilih rumah berikutnya secara acak tanpa mengulang rumah terakhir
-func (d *Dispatcher) NextTargetHouse(houseIDs []int) int {
+// NextTargetHouse memilih rumah berikutnya secara acak untuk playerID tertentu tanpa mengulang rumah terakhirnya
+func (d *Dispatcher) NextTargetHouse(playerID string, houseIds []int) int {
 	d.mu.Lock()
 	defer d.mu.Unlock()
 
-	if len(houseIDs) == 0 {
+	if len(houseIds) == 0 {
 		return -1
 	}
-	if len(houseIDs) == 1 {
-		d.lastDeliveredHouseID = houseIDs[0]
-		return houseIDs[0]
+	if len(houseIds) == 1 {
+		d.lastDeliveredByPlayer[playerID] = houseIds[0]
+		return houseIds[0]
 	}
 
-	candidates := make([]int, 0, len(houseIDs))
-	for _, id := range houseIDs {
-		if id != d.lastDeliveredHouseID {
+	lastID, hasLast := d.lastDeliveredByPlayer[playerID]
+	candidates := make([]int, 0, len(houseIds))
+	for _, id := range houseIds {
+		if !hasLast || id != lastID {
 			candidates = append(candidates, id)
 		}
 	}
 
 	if len(candidates) == 0 {
-		candidates = houseIDs
+		candidates = houseIds
 	}
 
 	picked := candidates[d.rng.Intn(len(candidates))]
-	d.lastDeliveredHouseID = picked
+	d.lastDeliveredByPlayer[playerID] = picked
 	return picked
 }
 
-// Reset mereset riwayat pengantaran terakhir (misal saat restart level)
-func (d *Dispatcher) Reset() {
+// Reset mereset riwayat pengantaran terakhir untuk playerID tertentu
+func (d *Dispatcher) Reset(playerID string) {
 	d.mu.Lock()
 	defer d.mu.Unlock()
-	d.lastDeliveredHouseID = -1
+	delete(d.lastDeliveredByPlayer, playerID)
 }

@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Portal - Warehouse Express 3D</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="js/env.js"></script>
+  <script src="js/config.js"></script>
+</head>
+
+<body class="min-h-screen bg-slate-950 text-slate-100 flex items-center justify-center p-4">
+  <!-- Admin Login Card -->
+  <div id="admin-login-card" class="glass-card w-full max-w-md rounded-2xl p-6 border border-amber-400/30 shadow-2xl">
+    <div class="text-center mb-6">
+      <div
+        class="w-12 h-12 rounded-2xl bg-amber-500/15 border border-amber-400/30 flex items-center justify-center mx-auto mb-3 text-amber-400">
+        <i class="fas fa-user-shield text-xl"></i>
+      </div>
+      <h1 class="text-xl font-bold text-white">Admin Portal</h1>
+      <p class="text-xs text-slate-400 mt-1">Warehouse Express 3D • Role-Based Access (JWT)</p>
+    </div>
+
+    <form id="admin-otp-request-form" class="space-y-4">
+      <div>
+        <label class="block text-xs font-semibold text-slate-300 mb-1">Email Admin</label>
+        <input id="admin-email" type="email" required value="fauzi.ap.0413@gmail.com"
+          class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/80 border border-slate-700 text-white text-sm focus:outline-none focus:border-amber-400" />
+      </div>
+      <p id="admin-error"
+        class="hidden text-xs text-rose-400 bg-rose-500/10 border border-rose-500/30 rounded-lg px-3 py-2"></p>
+      <button type="submit" id="admin-request-btn"
+        class="w-full py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-400 hover:to-orange-500 text-white font-bold text-sm shadow-lg transition cursor-pointer">
+        Kirim Kode OTP ke Email
+      </button>
+    </form>
+
+    <form id="admin-otp-verify-form" class="hidden space-y-4">
+      <p id="admin-otp-info"
+        class="text-xs text-emerald-300 bg-emerald-500/10 border border-emerald-500/30 rounded-lg px-3 py-2"></p>
+      <div>
+        <label class="block text-xs font-semibold text-slate-300 mb-1">Kode OTP (6 Digit)</label>
+        <input id="admin-otp-code" type="text" required maxlength="6" pattern="[0-9]{6}" placeholder="123456"
+          class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/80 border border-slate-700 text-white text-center tracking-widest text-lg font-bold focus:outline-none focus:border-amber-400" />
+      </div>
+      <p id="admin-verify-error"
+        class="hidden text-xs text-rose-400 bg-rose-500/10 border border-rose-500/30 rounded-lg px-3 py-2"></p>
+      <button type="submit" id="admin-verify-btn"
+        class="w-full py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-cyan-600 hover:from-emerald-400 hover:to-cyan-500 text-white font-bold text-sm shadow-lg transition cursor-pointer">
+        Verifikasi &amp; Masuk
+      </button>
+    </form>
+  </div>
+
+  <!-- Admin Dashboard Card (Hidden until authenticated) -->
+  <div id="admin-dashboard-card"
+    class="hidden glass-card w-full max-w-4xl rounded-2xl p-6 border border-emerald-400/30 shadow-2xl">
+    <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-800">
+      <div class="flex items-center gap-3">
+        <div
+          class="w-10 h-10 rounded-xl bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center text-emerald-400">
+          <i class="fas fa-shield-alt"></i>
+        </div>
+        <div>
+          <h2 id="admin-welcome-name" class="text-base font-bold text-white">Admin</h2>
+          <span
+            class="inline-block text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/30">
+            Role: Admin
+          </span>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="tab-btn-players" type="button"
+          class="px-3 py-1.5 rounded-xl bg-cyan-500/20 border border-cyan-400/40 text-cyan-300 text-xs font-bold cursor-pointer">
+          <i class="fas fa-users mr-1"></i> Data Pemain
+        </button>
+        <button id="tab-btn-broadcast" type="button"
+          class="px-3 py-1.5 rounded-xl bg-slate-800 border border-slate-700 text-slate-300 text-xs font-bold cursor-pointer">
+          <i class="fas fa-bullhorn mr-1"></i> Broadcast Email
+        </button>
+        <button id="btn-admin-logout" type="button"
+          class="px-3 py-1.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/40 text-rose-300 text-xs font-bold transition cursor-pointer">
+          <i class="fas fa-sign-out-alt mr-1"></i> Logout
+        </button>
+      </div>
+    </div>
+
+    <!-- Tab 1: Data Pemain -->
+    <div id="tab-panel-players" class="mt-4">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <h3 class="text-sm font-bold text-white">Daftar Pemain Terdaftar (Neon DB)</h3>
+        <div class="flex items-center gap-2">
+          <div class="relative">
+            <i class="fas fa-search absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+            <input id="admin-player-search" type="text" placeholder="Cari nama, email, role..."
+              class="pl-8 pr-3 py-1.5 rounded-lg bg-slate-900/90 border border-slate-700 text-xs text-white focus:outline-none focus:border-cyan-400 w-48 sm:w-56" />
+          </div>
+          <button id="btn-refresh-players" type="button"
+            class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs text-slate-200 cursor-pointer">
+            <i class="fas fa-sync-alt mr-1"></i> Refresh
+          </button>
+        </div>
+      </div>
+      <div class="overflow-x-auto rounded-xl border border-slate-800">
+        <table class="w-full text-left text-xs">
+          <thead class="bg-slate-900/90 text-slate-400 uppercase">
+            <tr>
+              <th class="p-3">Nama &amp; Email</th>
+              <th class="p-3">Role</th>
+              <th class="p-3">Level</th>
+              <th class="p-3">Saldo (Rp)</th>
+              <th class="p-3 text-right">Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="admin-players-tbody" class="divide-y divide-slate-800/80 bg-slate-950/40"></tbody>
+        </table>
+      </div>
+      <div id="admin-pagination" class="mt-3 flex items-center justify-between text-xs text-slate-400">
+        <span id="admin-page-info">Menampilkan 0 pemain</span>
+        <div class="flex items-center gap-1.5">
+          <button id="btn-prev-page" type="button"
+            class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 disabled:opacity-40 text-slate-200 cursor-pointer">Prev</button>
+          <button id="btn-next-page" type="button"
+            class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 disabled:opacity-40 text-slate-200 cursor-pointer">Next</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab 2: Broadcast Email -->
+    <div id="tab-panel-broadcast" class="hidden mt-4">
+      <h3 class="text-sm font-bold text-white mb-3">Kirim Broadcast Email ke Semua User</h3>
+      <form id="admin-broadcast-form" class="space-y-3">
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">Subjek Email</label>
+          <input id="broadcast-subject" type="text" required
+            placeholder="Contoh: Update Event Akhir Tahun Warehouse Express 3D!"
+            class="w-full px-3.5 py-2 rounded-xl bg-slate-900/80 border border-slate-700 text-white text-sm focus:outline-none focus:border-cyan-400" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">Isi Pesan</label>
+          <textarea id="broadcast-message" rows="4" required placeholder="Tulis pengumuman untuk seluruh pemain..."
+            class="w-full px-3.5 py-2 rounded-xl bg-slate-900/80 border border-slate-700 text-white text-sm focus:outline-none focus:border-cyan-400"></textarea>
+        </div>
+        <p id="broadcast-status" class="hidden text-xs rounded-lg px-3 py-2"></p>
+        <button type="submit" id="btn-send-broadcast"
+          class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white font-bold text-xs shadow-lg cursor-pointer">
+          <i class="fas fa-paper-plane mr-1"></i> Kirim Broadcast Sekarang
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const ADMIN_STORAGE_KEY = 'kurir_admin_session';
+      window.ADMIN_AUTH = { accessToken: null, refreshToken: null };
+      const loginCard = document.getElementById('admin-login-card');
+      const dashCard = document.getElementById('admin-dashboard-card');
+
+      // Cek sesi Admin di localStorage (berlaku 24 jam)
+      try {
+        const raw = localStorage.getItem(ADMIN_STORAGE_KEY);
+        if (raw) {
+          const saved = JSON.parse(raw);
+          if (saved && saved.accessToken && saved.expiresAt && Date.now() < saved.expiresAt) {
+            window.ADMIN_AUTH.accessToken = saved.accessToken;
+            document.getElementById('admin-welcome-name').textContent = saved.email || 'Admin';
+            loginCard.classList.add('hidden');
+            dashCard.classList.remove('hidden');
+            setTimeout(() => { if (typeof loadAdminPlayers === 'function') loadAdminPlayers(); }, 0);
+          } else {
+            localStorage.removeItem(ADMIN_STORAGE_KEY);
+          }
+        }
+      } catch (e) {}
+      const reqForm = document.getElementById('admin-otp-request-form');
+      const verifyForm = document.getElementById('admin-otp-verify-form');
+      const errEl = document.getElementById('admin-error');
+      const verifyErrEl = document.getElementById('admin-verify-error');
+      const infoEl = document.getElementById('admin-otp-info');
+      const btnLogout = document.getElementById('btn-admin-logout');
+
+      reqForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        errEl.classList.add('hidden');
+        const email = document.getElementById('admin-email').value.trim();
+        try {
+          const res = await fetch(window.GAME_CONFIG.ENDPOINTS.ADMIN_REQUEST_OTP, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email })
+          });
+          const data = await res.json();
+          if (!res.ok || !data.success) {
+            errEl.textContent = data.message || 'Gagal mengirim kode OTP';
+            errEl.classList.remove('hidden');
+            return;
+          }
+          infoEl.textContent = data.message || `Kode OTP dikirim ke ${email}`;
+          reqForm.classList.add('hidden');
+          verifyForm.classList.remove('hidden');
+        } catch (err) {
+          errEl.textContent = 'Tidak dapat terhubung ke server Backend.';
+          errEl.classList.remove('hidden');
+        }
+      });
+
+      verifyForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        verifyErrEl.classList.add('hidden');
+        const email = document.getElementById('admin-email').value.trim();
+        const code = document.getElementById('admin-otp-code').value.trim();
+        try {
+          const res = await fetch(window.GAME_CONFIG.ENDPOINTS.ADMIN_VERIFY_OTP, {
+            method: 'POST',
+            credentials: 'include',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email, code })
+          });
+          const data = await res.json();
+          if (!res.ok || !data.success) {
+            verifyErrEl.textContent = data.message || 'Kode OTP salah atau kedaluwarsa';
+            verifyErrEl.classList.remove('hidden');
+            return;
+          }
+          window.ADMIN_AUTH.accessToken = data.accessToken;
+          window.ADMIN_AUTH.refreshToken = data.refreshToken;
+          const adminEmail = (data.profile && data.profile.email) || email;
+          try {
+            localStorage.setItem(ADMIN_STORAGE_KEY, JSON.stringify({
+              email: adminEmail,
+              accessToken: data.accessToken,
+              expiresAt: Date.now() + 24 * 60 * 60 * 1000
+            }));
+          } catch (e) {}
+          document.getElementById('admin-welcome-name').textContent = adminEmail;
+          loginCard.classList.add('hidden');
+          dashCard.classList.remove('hidden');
+          loadAdminPlayers();
+        } catch (err) {
+          verifyErrEl.textContent = 'Tidak dapat terhubung ke server Backend.';
+          verifyErrEl.classList.remove('hidden');
+        }
+      });
+
+      // Tab Switching
+      const tabBtnPlayers = document.getElementById('tab-btn-players');
+      const tabBtnBroadcast = document.getElementById('tab-btn-broadcast');
+      const panelPlayers = document.getElementById('tab-panel-players');
+      const panelBroadcast = document.getElementById('tab-panel-broadcast');
+
+      tabBtnPlayers.addEventListener('click', () => {
+        panelPlayers.classList.remove('hidden');
+        panelBroadcast.classList.add('hidden');
+      });
+      tabBtnBroadcast.addEventListener('click', () => {
+        panelBroadcast.classList.remove('hidden');
+        panelPlayers.classList.add('hidden');
+      });
+
+      // Load & Manage Players (with Search & Pagination)
+      let allAdminPlayers = [];
+      let currentPage = 1;
+      const pageSize = 25;
+      const searchInput = document.getElementById('admin-player-search');
+      const pageInfoEl = document.getElementById('admin-page-info');
+      const btnPrevPage = document.getElementById('btn-prev-page');
+      const btnNextPage = document.getElementById('btn-next-page');
+
+      function renderPlayersTable() {
+        const tbody = document.getElementById('admin-players-tbody');
+        const q = (searchInput.value || '').toLowerCase().trim();
+        const filtered = allAdminPlayers.filter(p =>
+          (p.playerName || '').toLowerCase().includes(q) ||
+          (p.email || '').toLowerCase().includes(q) ||
+          (p.role || 'player').toLowerCase().includes(q)
+        );
+
+        const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize));
+        if (currentPage > totalPages) currentPage = totalPages;
+        const start = (currentPage - 1) * pageSize;
+        const pageItems = filtered.slice(start, start + pageSize);
+
+        pageInfoEl.textContent = `Halaman ${currentPage} dari ${totalPages} (${filtered.length} pemain)`;
+        btnPrevPage.disabled = currentPage <= 1;
+        btnNextPage.disabled = currentPage >= totalPages;
+
+        if (pageItems.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="5" class="p-4 text-center text-slate-400">Tidak ada pemain yang cocok</td></tr>';
+          return;
+        }
+
+        tbody.innerHTML = pageItems.map(p => `
+            <tr>
+              <td class="p-3">
+                <div class="font-bold text-white">${p.playerName}</div>
+                <div class="text-[11px] text-slate-400">${p.email || p.playerId}</div>
+              </td>
+              <td class="p-3">
+                <select id="role-${p.playerId}" class="bg-slate-900 border border-slate-700 rounded px-2 py-1 text-xs text-white">
+                  <option value="player" ${p.role !== 'admin' ? 'selected' : ''}>player</option>
+                  <option value="admin" ${p.role === 'admin' ? 'selected' : ''}>admin</option>
+                </select>
+              </td>
+              <td class="p-3">
+                <input id="lvl-${p.playerId}" type="number" min="1" value="${p.currentLevel || 1}" class="w-16 bg-slate-900 border border-slate-700 rounded px-2 py-1 text-xs text-white" />
+              </td>
+              <td class="p-3">
+                <input id="sal-${p.playerId}" type="number" min="0" value="${p.totalSalary || 0}" class="w-24 bg-slate-900 border border-slate-700 rounded px-2 py-1 text-xs text-white" />
+              </td>
+              <td class="p-3 text-right space-x-1">
+                <button onclick="saveAdminPlayer('${p.playerId}')" class="px-2.5 py-1 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 hover:bg-emerald-500/30 cursor-pointer">Simpan</button>
+                <button onclick="deleteAdminPlayer('${p.playerId}')" class="px-2.5 py-1 rounded bg-rose-500/20 text-rose-300 border border-rose-500/40 hover:bg-rose-500/30 cursor-pointer">Hapus</button>
+              </td>
+            </tr>
+          `).join('');
+      }
+
+      searchInput.addEventListener('input', () => {
+        currentPage = 1;
+        renderPlayersTable();
+      });
+      btnPrevPage.addEventListener('click', () => {
+        if (currentPage > 1) { currentPage--; renderPlayersTable(); }
+      });
+      btnNextPage.addEventListener('click', () => {
+        currentPage++; renderPlayersTable();
+      });
+
+      async function loadAdminPlayers() {
+        const tbody = document.getElementById('admin-players-tbody');
+        tbody.innerHTML = '<tr><td colspan="5" class="p-4 text-center text-slate-400">Memuat data...</td></tr>';
+        try {
+          const res = await fetch(window.GAME_CONFIG.ENDPOINTS.ADMIN_PLAYERS, {
+            headers: { 'Authorization': `Bearer ${window.ADMIN_AUTH.accessToken}` }
+          });
+          const data = await res.json();
+          if (!res.ok || !data.success) {
+            tbody.innerHTML = '<tr><td colspan="5" class="p-4 text-center text-rose-400">Gagal memuat data pemain</td></tr>';
+            return;
+          }
+          allAdminPlayers = data.players || [];
+          currentPage = 1;
+          renderPlayersTable();
+        } catch (e) {
+          tbody.innerHTML = '<tr><td colspan="5" class="p-4 text-center text-rose-400">Error koneksi</td></tr>';
+        }
+      }
+
+      document.getElementById('btn-refresh-players').addEventListener('click', loadAdminPlayers);
+
+      window.saveAdminPlayer = async function (playerId) {
+        const role = document.getElementById(`role-${playerId}`).value;
+        const currentLevel = parseInt(document.getElementById(`lvl-${playerId}`).value, 10) || 1;
+        const totalSalary = parseInt(document.getElementById(`sal-${playerId}`).value, 10) || 0;
+        await fetch(window.GAME_CONFIG.ENDPOINTS.ADMIN_PLAYER_UPDATE, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${window.ADMIN_AUTH.accessToken}`
+          },
+          body: JSON.stringify({ playerId, role, currentLevel, totalSalary })
+        });
+        loadAdminPlayers();
+      };
+
+      window.deleteAdminPlayer = async function (playerId) {
+        if (!confirm('Hapus data pemain ini?')) return;
+        await fetch(window.GAME_CONFIG.ENDPOINTS.ADMIN_PLAYER_DELETE, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${window.ADMIN_AUTH.accessToken}`
+          },
+          body: JSON.stringify({ playerId })
+        });
+        loadAdminPlayers();
+      };
+
+      // Broadcast Email
+      document.getElementById('admin-broadcast-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const statusEl = document.getElementById('broadcast-status');
+        statusEl.classList.add('hidden');
+        const subject = document.getElementById('broadcast-subject').value.trim();
+        const message = document.getElementById('broadcast-message').value.trim();
+        try {
+          const res = await fetch(window.GAME_CONFIG.ENDPOINTS.ADMIN_BROADCAST, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'Authorization': `Bearer ${window.ADMIN_AUTH.accessToken}`
+            },
+            body: JSON.stringify({ subject, message })
+          });
+          const data = await res.json();
+          statusEl.textContent = data.message || 'Broadcast selesai';
+          statusEl.className = 'text-xs rounded-lg px-3 py-2 bg-emerald-500/10 border border-emerald-500/30 text-emerald-300';
+          statusEl.classList.remove('hidden');
+        } catch (err) {
+          statusEl.textContent = 'Gagal mengirim broadcast';
+          statusEl.className = 'text-xs rounded-lg px-3 py-2 bg-rose-500/10 border border-rose-500/30 text-rose-300';
+          statusEl.classList.remove('hidden');
+        }
+      });
+
+      btnLogout.addEventListener('click', async () => {
+        try {
+          await fetch(window.GAME_CONFIG.ENDPOINTS.AUTH_LOGOUT, {
+            method: 'POST',
+            credentials: 'include',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ refreshToken: window.ADMIN_AUTH.refreshToken || '' })
+          });
+        } catch (e) { }
+        window.ADMIN_AUTH = { accessToken: null, refreshToken: null };
+        try { localStorage.removeItem(ADMIN_STORAGE_KEY); } catch (e) {}
+        dashCard.classList.add('hidden');
+        loginCard.classList.remove('hidden');
+      });
+    })();
+  </script>
+</body>
+
+</html>

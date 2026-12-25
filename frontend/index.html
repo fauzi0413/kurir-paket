@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
@@ -14,66 +15,89 @@
   <!-- Custom Game Styles -->
   <link rel="stylesheet" href="css/style.css">
 
+  <!-- Runtime Environment Injection (Generated from .env) -->
+  <script src="js/env.js"></script>
   <!-- Client Environment Config -->
   <script src="js/config.js"></script>
+  <!-- Google Identity Services (SSO) -->
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
 </head>
+
 <body class="relative w-screen h-screen overflow-hidden text-slate-100">
 
   <!-- 3D Viewport Container -->
   <div id="game-canvas-container" class="absolute inset-0 z-0"></div>
 
   <!-- HUD: Top Bar & Game Objectives -->
-  <header class="absolute top-0 left-0 right-0 z-20 flex flex-wrap items-start justify-between p-2 sm:p-3 md:p-5 pointer-events-none gap-2 sm:gap-3">
+  <header
+    class="absolute top-0 left-0 right-0 z-20 flex flex-wrap items-start justify-between p-2 sm:p-3 md:p-5 pointer-events-none gap-2 sm:gap-3">
     <!-- Left: Level Badge, Package Delivery Timer, Quota Target, Cargo Stack -->
     <div class="pointer-events-auto flex items-center gap-1.5 sm:gap-2.5 flex-wrap">
       <!-- Current Level Badge -->
-      <div class="glass-card px-2 sm:px-3.5 py-1.5 sm:py-2 rounded-xl sm:rounded-2xl flex items-center gap-2 sm:gap-2.5 border-cyan-400/40">
-        <div class="level-pill w-7 h-7 sm:w-8 sm:h-8 rounded-lg sm:rounded-xl flex items-center justify-center font-black text-white text-[11px] sm:text-xs shadow-md">
+      <div
+        class="glass-card px-2 sm:px-3.5 py-1.5 sm:py-2 rounded-xl sm:rounded-2xl flex items-center gap-2 sm:gap-2.5 border-cyan-400/40">
+        <div
+          class="level-pill w-7 h-7 sm:w-8 sm:h-8 rounded-lg sm:rounded-xl flex items-center justify-center font-black text-white text-[11px] sm:text-xs shadow-md">
           <span id="hud-level-number">L1</span>
         </div>
         <div>
-          <span class="text-[8px] sm:text-[9px] uppercase font-bold text-slate-400 block tracking-wider leading-none">Distrik</span>
+          <span
+            class="text-[8px] sm:text-[9px] uppercase font-bold text-slate-400 block tracking-wider leading-none">Distrik</span>
           <span id="hud-level-title" class="text-[11px] sm:text-xs font-extrabold text-cyan-300">Suburban</span>
         </div>
       </div>
 
       <!-- Package Delivery Countdown & Penalty Timer -->
-      <div id="hud-timer-box" class="glass-card px-2 sm:px-3.5 py-1.5 sm:py-2 rounded-xl sm:rounded-2xl flex items-center gap-2 sm:gap-2.5 border border-emerald-500/50 bg-slate-950/95 shadow-lg shadow-emerald-950/30 transition-colors">
-        <div id="hud-timer-icon-box" class="w-7 h-7 sm:w-8 sm:h-8 rounded-lg sm:rounded-xl bg-emerald-500/20 border border-emerald-500/50 flex items-center justify-center text-emerald-400 transition-colors">
+      <div id="hud-timer-box"
+        class="glass-card px-2 sm:px-3.5 py-1.5 sm:py-2 rounded-xl sm:rounded-2xl flex items-center gap-2 sm:gap-2.5 border border-emerald-500/50 bg-slate-950/95 shadow-lg shadow-emerald-950/30 transition-colors">
+        <div id="hud-timer-icon-box"
+          class="w-7 h-7 sm:w-8 sm:h-8 rounded-lg sm:rounded-xl bg-emerald-500/20 border border-emerald-500/50 flex items-center justify-center text-emerald-400 transition-colors">
           <i id="hud-timer-icon" class="fa-solid fa-stopwatch text-xs sm:text-sm animate-pulse"></i>
         </div>
         <div>
           <div class="flex items-center gap-1">
-            <span id="hud-timer-label" class="text-[8px] sm:text-[9px] uppercase font-bold text-slate-400 block tracking-wider leading-none">Waktu Paket</span>
-            <span id="hud-timer-badge" class="px-1 py-0.5 rounded text-[7px] sm:text-[8px] font-black uppercase tracking-wider bg-emerald-500/20 text-emerald-300">Tepat</span>
+            <span id="hud-timer-label"
+              class="text-[8px] sm:text-[9px] uppercase font-bold text-slate-400 block tracking-wider leading-none">Waktu
+              Paket</span>
+            <span id="hud-timer-badge"
+              class="px-1 py-0.5 rounded text-[7px] sm:text-[8px] font-black uppercase tracking-wider bg-emerald-500/20 text-emerald-300">Tepat</span>
           </div>
           <div class="flex items-baseline gap-1.5 sm:gap-2 mt-0.5">
-            <span id="shift-timer" class="text-xs sm:text-base md:text-lg font-black text-emerald-400 tracking-tight font-mono">00:08</span>
-            <span id="package-est-pay" class="text-[9px] sm:text-[10px] font-bold text-emerald-300 font-mono">+Rp 50.000</span>
+            <span id="shift-timer"
+              class="text-xs sm:text-base md:text-lg font-black text-emerald-400 tracking-tight font-mono">00:08</span>
+            <span id="package-est-pay" class="text-[9px] sm:text-[10px] font-bold text-emerald-300 font-mono">+Rp
+              50.000</span>
           </div>
         </div>
       </div>
 
       <!-- Quota Target -->
-      <div class="glass-card px-2 sm:px-3.5 py-1.5 sm:py-2 rounded-xl sm:rounded-2xl flex items-center gap-2 sm:gap-2.5 border-cyan-500/40">
-        <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-lg sm:rounded-xl bg-cyan-500/20 border border-cyan-500/50 flex items-center justify-center text-cyan-400">
+      <div
+        class="glass-card px-2 sm:px-3.5 py-1.5 sm:py-2 rounded-xl sm:rounded-2xl flex items-center gap-2 sm:gap-2.5 border-cyan-500/40">
+        <div
+          class="w-7 h-7 sm:w-8 sm:h-8 rounded-lg sm:rounded-xl bg-cyan-500/20 border border-cyan-500/50 flex items-center justify-center text-cyan-400">
           <i class="fa-solid fa-boxes-packing text-xs sm:text-sm"></i>
         </div>
         <div>
-          <span class="text-[8px] sm:text-[9px] uppercase font-bold text-slate-400 block tracking-wider leading-none">Kuota</span>
+          <span
+            class="text-[8px] sm:text-[9px] uppercase font-bold text-slate-400 block tracking-wider leading-none">Kuota</span>
           <span class="text-xs sm:text-base md:text-lg font-black text-cyan-300 font-mono">
-            <span id="quota-delivered">0</span><span class="text-xs text-slate-400 font-normal"> / </span><span id="quota-target">2</span>
+            <span id="quota-delivered">0</span><span class="text-xs text-slate-400 font-normal"> / </span><span
+              id="quota-target">2</span>
           </span>
         </div>
       </div>
 
       <!-- Cargo Stack Loaded -->
-      <div class="glass-card px-2 sm:px-3.5 py-1.5 sm:py-2 rounded-xl sm:rounded-2xl flex items-center gap-2 sm:gap-2.5 border-orange-500/40">
-        <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-lg sm:rounded-xl bg-orange-500/20 border border-orange-500/50 flex items-center justify-center text-orange-400">
+      <div
+        class="glass-card px-2 sm:px-3.5 py-1.5 sm:py-2 rounded-xl sm:rounded-2xl flex items-center gap-2 sm:gap-2.5 border-orange-500/40">
+        <div
+          class="w-7 h-7 sm:w-8 sm:h-8 rounded-lg sm:rounded-xl bg-orange-500/20 border border-orange-500/50 flex items-center justify-center text-orange-400">
           <i class="fa-solid fa-dolly text-xs sm:text-sm"></i>
         </div>
         <div>
-          <span class="text-[8px] sm:text-[9px] uppercase font-bold text-slate-400 block tracking-wider leading-none">Muatan</span>
+          <span
+            class="text-[8px] sm:text-[9px] uppercase font-bold text-slate-400 block tracking-wider leading-none">Muatan</span>
           <span id="hud-cargo" class="text-xs sm:text-base md:text-lg font-black text-orange-400 font-mono">0 / 3</span>
         </div>
       </div>
@@ -81,65 +105,89 @@
 
     <!-- Right: Total Salary & Pause Button -->
     <div class="pointer-events-auto flex items-center gap-1.5 sm:gap-2.5 ml-auto">
-      <div class="glass-card px-2 sm:px-3.5 py-1.5 sm:py-2 rounded-xl sm:rounded-2xl flex items-center gap-2 sm:gap-2.5 border-emerald-500/40">
-        <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-lg sm:rounded-xl bg-emerald-500/20 border border-emerald-500/50 flex items-center justify-center text-emerald-400 font-bold text-[11px] sm:text-xs">
+      <div
+        class="glass-card px-2 sm:px-3.5 py-1.5 sm:py-2 rounded-xl sm:rounded-2xl flex items-center gap-2 sm:gap-2.5 border-emerald-500/40">
+        <div
+          class="w-7 h-7 sm:w-8 sm:h-8 rounded-lg sm:rounded-xl bg-emerald-500/20 border border-emerald-500/50 flex items-center justify-center text-emerald-400 font-bold text-[11px] sm:text-xs">
           Rp
         </div>
         <div class="text-right">
-          <span class="text-[8px] sm:text-[9px] uppercase font-bold text-slate-400 block leading-none">Gaji Terkumpul</span>
+          <span class="text-[8px] sm:text-[9px] uppercase font-bold text-slate-400 block leading-none">Gaji
+            Terkumpul</span>
           <span id="hud-cash" class="text-xs sm:text-base md:text-lg font-black text-emerald-400 font-mono">0</span>
-          <span id="hud-level-earned" class="text-[9px] sm:text-[10px] font-bold text-emerald-300 font-mono block leading-none mt-0.5">Lvl: +Rp 0</span>
+          <span id="hud-level-earned"
+            class="text-[9px] sm:text-[10px] font-bold text-emerald-300 font-mono block leading-none mt-0.5">Lvl: +Rp
+            0</span>
         </div>
       </div>
 
       <!-- Pause Button -->
-      <button id="btn-pause-game" class="px-2.5 sm:px-3.5 py-1.5 sm:py-2 h-10 sm:h-12 rounded-xl sm:rounded-2xl glass-card bg-slate-900/90 border-amber-500/50 hover:border-amber-400 text-amber-300 text-xs font-bold flex items-center gap-1.5 active:scale-95 transition-all cursor-pointer" title="Pause Game (Tekan ESC)">
+      <button id="btn-pause-game"
+        class="px-2.5 sm:px-3.5 py-1.5 sm:py-2 h-10 sm:h-12 rounded-xl sm:rounded-2xl glass-card bg-slate-900/90 border-amber-500/50 hover:border-amber-400 text-amber-300 text-xs font-bold flex items-center gap-1.5 active:scale-95 transition-all cursor-pointer"
+        title="Pause Game (Tekan ESC)">
         <i class="fa-solid fa-pause text-sm sm:text-base text-amber-400"></i>
         <span class="hidden sm:inline">Pause</span>
-        <span class="text-[8px] sm:text-[9px] font-mono font-bold px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/40 ml-0.5 hidden md:inline">ESC</span>
+        <span
+          class="text-[8px] sm:text-[9px] font-mono font-bold px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/40 ml-0.5 hidden md:inline">ESC</span>
       </button>
     </div>
   </header>
 
   <!-- Toast Notification Pill -->
-  <div id="toast-pill" class="absolute top-28 left-1/2 -translate-x-1/2 z-30 pointer-events-none transition-all duration-300 opacity-0 transform -translate-y-3 scale-95">
-    <div id="toast-box" class="glass-card w-fit px-5 py-2.5 rounded-full border border-emerald-400/60 bg-slate-900/95 text-emerald-300 text-xs md:text-sm font-bold shadow-xl flex items-center gap-2.5 transition-all">
+  <div id="toast-pill"
+    class="absolute top-28 left-1/2 -translate-x-1/2 z-30 pointer-events-none transition-all duration-300 opacity-0 transform -translate-y-3 scale-95">
+    <div id="toast-box"
+      class="glass-card w-fit px-5 py-2.5 rounded-full border border-emerald-400/60 bg-slate-900/95 text-emerald-300 text-xs md:text-sm font-bold shadow-xl flex items-center gap-2.5 transition-all">
       <i id="toast-icon" class="fa-solid fa-circle-check text-emerald-400 text-base"></i>
       <span id="toast-text">Pengantaran Berhasil!</span>
     </div>
   </div>
 
   <!-- Interactive Action & Progress Floating Overlay -->
-  <div id="interaction-overlay" class="absolute bottom-28 left-1/2 -translate-x-1/2 z-30 pointer-events-none transition-all duration-200 opacity-0 transform translate-y-4 scale-95">
-    <div class="glass-card p-3 pr-5 rounded-2xl border-cyan-400/70 shadow-2xl flex items-center gap-3.5 bg-slate-900/95 pointer-events-auto cursor-pointer" id="interaction-card-btn">
+  <div id="interaction-overlay"
+    class="absolute bottom-28 left-1/2 -translate-x-1/2 z-30 pointer-events-none transition-all duration-200 opacity-0 transform translate-y-4 scale-95">
+    <div
+      class="glass-card p-3 pr-5 rounded-2xl border-cyan-400/70 shadow-2xl flex items-center gap-3.5 bg-slate-900/95 pointer-events-auto cursor-pointer"
+      id="interaction-card-btn">
       <div class="relative w-12 h-12 flex items-center justify-center shrink-0">
         <svg class="w-12 h-12" viewBox="0 0 56 56">
-          <circle class="text-slate-700" stroke-width="4" stroke="currentColor" fill="transparent" r="22" cx="28" cy="28"/>
-          <circle id="progress-circle" class="progress-ring-circle text-cyan-400" stroke-dasharray="138.23" stroke-dashoffset="138.23" stroke-width="4" stroke-linecap="round" stroke="currentColor" fill="transparent" r="22" cx="28" cy="28"/>
+          <circle class="text-slate-700" stroke-width="4" stroke="currentColor" fill="transparent" r="22" cx="28"
+            cy="28" />
+          <circle id="progress-circle" class="progress-ring-circle text-cyan-400" stroke-dasharray="138.23"
+            stroke-dashoffset="138.23" stroke-width="4" stroke-linecap="round" stroke="currentColor" fill="transparent"
+            r="22" cx="28" cy="28" />
         </svg>
-        <div id="progress-action-icon" class="absolute inset-0 flex items-center justify-center text-cyan-400 text-base">
+        <div id="progress-action-icon"
+          class="absolute inset-0 flex items-center justify-center text-cyan-400 text-base">
           <i class="fa-solid fa-barcode"></i>
         </div>
       </div>
 
       <div>
         <div class="flex items-center gap-2">
-          <span id="action-badge" class="px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-300 text-[10px] font-bold uppercase tracking-wider">Zona Aktif</span>
+          <span id="action-badge"
+            class="px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-300 text-[10px] font-bold uppercase tracking-wider">Zona
+            Aktif</span>
           <span id="action-subtext" class="text-xs font-bold text-white">Verifikasi Manifest Paket</span>
         </div>
         <p class="text-[11px] text-slate-300 mt-0.5">
-          Tahan <span class="px-1.5 py-0.5 rounded bg-slate-800 text-cyan-300 border border-slate-700 font-mono text-[10px] font-bold">SPASI</span> atau Tahan Tombol Ini
+          Tahan <span
+            class="px-1.5 py-0.5 rounded bg-slate-800 text-cyan-300 border border-slate-700 font-mono text-[10px] font-bold">SPASI</span>
+          atau Tahan Tombol Ini
         </p>
       </div>
     </div>
   </div>
 
   <!-- Bottom HUD Layer -->
-  <div class="absolute bottom-3 left-3 right-3 sm:bottom-5 sm:left-5 sm:right-5 z-20 flex justify-between items-end pointer-events-none gap-2">
+  <div
+    class="absolute bottom-3 left-3 right-3 sm:bottom-5 sm:left-5 sm:right-5 z-20 flex justify-between items-end pointer-events-none gap-2">
     <!-- Left: Surface Speed Badge & Mobile Virtual Joystick -->
     <div class="flex flex-col gap-2 items-start pointer-events-auto">
-      <div class="glass-card w-fit px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-xl sm:rounded-2xl flex items-center gap-2 sm:gap-3">
-        <div id="surface-icon-box" class="w-7 h-7 sm:w-8 sm:h-8 rounded-lg sm:rounded-xl bg-slate-800 flex items-center justify-center text-cyan-400 transition-colors">
+      <div
+        class="glass-card w-fit px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-xl sm:rounded-2xl flex items-center gap-2 sm:gap-3">
+        <div id="surface-icon-box"
+          class="w-7 h-7 sm:w-8 sm:h-8 rounded-lg sm:rounded-xl bg-slate-800 flex items-center justify-center text-cyan-400 transition-colors">
           <i id="surface-icon" class="fa-solid fa-road text-xs"></i>
         </div>
         <div>
@@ -151,30 +199,39 @@
             <span id="hud-elevation" class="text-[11px] sm:text-xs font-black text-amber-300 font-mono">0.0 m</span>
           </div>
           <div class="flex items-center gap-1.5">
-            <span id="surface-label" class="text-[10px] sm:text-xs font-black text-cyan-400 block leading-none truncate max-w-[100px] sm:max-w-none">JALAN ASPAL</span>
-            <span id="hud-elevation-badge" class="px-1 sm:px-1.5 py-0.5 rounded text-[7px] sm:text-[8px] font-black uppercase tracking-wider bg-slate-700/80 text-slate-300 border border-slate-600">GROUND (0m)</span>
+            <span id="surface-label"
+              class="text-[10px] sm:text-xs font-black text-cyan-400 block leading-none truncate max-w-[100px] sm:max-w-none">JALAN
+              ASPAL</span>
+            <span id="hud-elevation-badge"
+              class="px-1 sm:px-1.5 py-0.5 rounded text-[7px] sm:text-[8px] font-black uppercase tracking-wider bg-slate-700/80 text-slate-300 border border-slate-600">GROUND
+              (0m)</span>
           </div>
         </div>
       </div>
 
       <!-- Mobile Virtual Joystick (Tersedia untuk semua device sentuh / mobile) -->
-      <div id="joystick-zone" class="w-28 h-28 sm:w-32 sm:h-32 rounded-full border-2 border-cyan-400/40 bg-slate-900/80 backdrop-blur-md relative touch-none shadow-2xl flex items-center justify-center select-none cursor-pointer">
+      <div id="joystick-zone"
+        class="w-28 h-28 sm:w-32 sm:h-32 rounded-full border-2 border-cyan-400/40 bg-slate-900/80 backdrop-blur-md relative touch-none shadow-2xl flex items-center justify-center select-none cursor-pointer">
         <!-- Visual D-pad cross indicators -->
         <span class="absolute top-1 text-[10px] text-cyan-400/70 font-black pointer-events-none select-none">▲</span>
         <span class="absolute bottom-1 text-[10px] text-cyan-400/70 font-black pointer-events-none select-none">▼</span>
         <span class="absolute left-1.5 text-[10px] text-cyan-400/70 font-black pointer-events-none select-none">◀</span>
-        <span class="absolute right-1.5 text-[10px] text-cyan-400/70 font-black pointer-events-none select-none">▶</span>
+        <span
+          class="absolute right-1.5 text-[10px] text-cyan-400/70 font-black pointer-events-none select-none">▶</span>
         <div class="w-16 h-16 rounded-full border border-dashed border-cyan-500/25 pointer-events-none"></div>
-        <div id="joystick-knob" class="w-12 h-12 rounded-full bg-gradient-to-tr from-cyan-500 via-blue-600 to-indigo-600 shadow-xl border-2 border-white/80 absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 flex items-center justify-center text-white text-xs pointer-events-none transition-transform duration-75">
+        <div id="joystick-knob"
+          class="w-12 h-12 rounded-full bg-gradient-to-tr from-cyan-500 via-blue-600 to-indigo-600 shadow-xl border-2 border-white/80 absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 flex items-center justify-center text-white text-xs pointer-events-none transition-transform duration-75">
           <i class="fa-solid fa-gamepad text-white/90"></i>
         </div>
       </div>
     </div>
 
     <!-- Center: Panduan Navigasi (Tujuan & Kontrol Kemudi) Sejajar dengan Mobil di Bawah Layar -->
-    <div class="pointer-events-auto flex flex-col items-center gap-1.5 sm:gap-2 mb-1 max-w-[48vw] sm:max-w-[65vw] md:max-w-[90vw] shrink-0">
+    <div
+      class="pointer-events-auto flex flex-col items-center gap-1.5 sm:gap-2 mb-1 max-w-[48vw] sm:max-w-[65vw] md:max-w-[90vw] shrink-0">
       <!-- Destination Waypoint Banner -->
-      <div id="objective-banner" class="glass-card w-fit max-w-full px-3 sm:px-5 py-2 sm:py-2.5 rounded-full border border-cyan-400/50 flex items-center gap-2 sm:gap-2.5 shadow-2xl bg-slate-900/95 transition-all">
+      <div id="objective-banner"
+        class="glass-card w-fit max-w-full px-3 sm:px-5 py-2 sm:py-2.5 rounded-full border border-cyan-400/50 flex items-center gap-2 sm:gap-2.5 shadow-2xl bg-slate-900/95 transition-all">
         <span class="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-cyan-400 animate-ping shrink-0"></span>
         <span id="objective-text" class="text-[11px] sm:text-xs md:text-sm font-bold text-slate-100 truncate">
           📦 Menuju Lingkaran Kuning Gudang untuk memuat 3 paket!
@@ -182,7 +239,8 @@
       </div>
 
       <!-- Driving & Action Control Guide (Desktop only) -->
-      <div class="glass-card w-fit px-4 py-1.5 rounded-xl text-[11px] md:text-xs text-slate-300 hidden md:flex items-center gap-2.5 border border-slate-700/60 shadow-lg bg-slate-900/90">
+      <div
+        class="glass-card w-fit px-4 py-1.5 rounded-xl text-[11px] md:text-xs text-slate-300 hidden md:flex items-center gap-2.5 border border-slate-700/60 shadow-lg bg-slate-900/90">
         <span>🕹️ Kemudi: <b class="text-cyan-300">W A S D</b> / <b class="text-cyan-300">Panah</b></span>
         <span class="text-slate-600">|</span>
         <span>📦 Tahan <b class="text-amber-300">SPASI</b>: Verifikasi</span>
@@ -192,22 +250,28 @@
     </div>
 
     <!-- Right: Always-accessible Hold Verification Button -->
-    <button id="hold-verify-btn" class="w-14 h-14 sm:w-16 sm:h-16 md:w-20 md:h-20 rounded-2xl glass-card bg-slate-900/90 border-cyan-500/50 hover:border-cyan-400 active:scale-95 text-white font-black text-[9px] sm:text-[10px] flex flex-col items-center justify-center gap-1 pointer-events-auto shadow-2xl transition-all cursor-pointer touch-none" title="Tahan tombol ini untuk ambil/antar paket">
+    <button id="hold-verify-btn"
+      class="w-14 h-14 sm:w-16 sm:h-16 md:w-20 md:h-20 rounded-2xl glass-card bg-slate-900/90 border-cyan-500/50 hover:border-cyan-400 active:scale-95 text-white font-black text-[9px] sm:text-[10px] flex flex-col items-center justify-center gap-1 pointer-events-auto shadow-2xl transition-all cursor-pointer touch-none"
+      title="Tahan tombol ini untuk ambil/antar paket">
       <i class="fa-solid fa-fingerprint text-lg sm:text-xl md:text-2xl text-cyan-400"></i>
       <span id="hold-btn-label" class="tracking-wider">TAHAN</span>
     </button>
   </div>
 
   <!-- START / LEVEL TRANSITION MODAL + LEFT LEVEL TRACK MAP PANEL -->
-  <div id="modal-screen" class="fixed inset-0 z-40 flex items-center justify-center p-3 sm:p-5 md:p-6 bg-black/85 backdrop-blur-md">
-    <div class="w-full max-w-[1240px] xl:max-w-[1360px] 2xl:max-w-[1440px] max-h-[92vh] flex flex-col lg:flex-row items-stretch justify-center gap-5 lg:gap-6">
+  <div id="modal-screen"
+    class="fixed inset-0 z-40 flex items-center justify-center p-3 sm:p-5 md:p-6 bg-black/85 backdrop-blur-md">
+    <div
+      class="w-full max-w-[1240px] xl:max-w-[1360px] 2xl:max-w-[1440px] max-h-[92vh] flex flex-col lg:flex-row items-stretch justify-center gap-5 lg:gap-6">
 
       <!-- BAGIAN KIRI DI LUAR MODAL UTAMA: MAPS LEVEL TRACK -->
-      <aside id="level-track-panel" class="glass-card w-full lg:w-[480px] xl:w-[530px] 2xl:w-[570px] max-h-[46vh] lg:max-h-[88vh] rounded-3xl p-4 sm:p-5 md:p-6 flex flex-col border-cyan-500/40 shadow-2xl shrink-0 relative overflow-hidden order-2 lg:order-1">
+      <aside id="level-track-panel"
+        class="glass-card w-full lg:w-[480px] xl:w-[530px] 2xl:w-[570px] max-h-[46vh] lg:max-h-[88vh] rounded-3xl p-4 sm:p-5 md:p-6 flex flex-col border-cyan-500/40 shadow-2xl shrink-0 relative overflow-hidden order-2 lg:order-1">
         <!-- Header Peta Jalur -->
         <div class="flex items-center justify-between pb-3.5 border-b border-slate-800/90 shrink-0">
           <div class="flex items-center gap-3">
-            <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-cyan-500 to-blue-600 flex items-center justify-center text-white text-base shadow-lg shadow-cyan-500/40">
+            <div
+              class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-cyan-500 to-blue-600 flex items-center justify-center text-white text-base shadow-lg shadow-cyan-500/40">
               <i class="fa-solid fa-map-location-dot"></i>
             </div>
             <div class="text-left">
@@ -218,7 +282,8 @@
             </div>
           </div>
           <div class="text-right">
-            <span id="track-highest-badge" class="px-3 py-1 rounded-full text-xs font-black bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 font-mono shadow-sm">
+            <span id="track-highest-badge"
+              class="px-3 py-1 rounded-full text-xs font-black bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 font-mono shadow-sm">
               LVL 1
             </span>
           </div>
@@ -226,31 +291,38 @@
 
         <!-- Ringkasan Progres Bintang & Distrik -->
         <div class="grid grid-cols-3 gap-2.5 my-3 shrink-0">
-          <div class="px-3 py-2 rounded-2xl bg-slate-900/90 border border-slate-800/90 flex items-center gap-2.5 shadow-sm">
+          <div
+            class="px-3 py-2 rounded-2xl bg-slate-900/90 border border-slate-800/90 flex items-center gap-2.5 shadow-sm">
             <i class="fa-solid fa-flag-checkered text-emerald-400 text-sm"></i>
             <div class="text-left min-w-0">
               <span class="text-[9px] uppercase font-bold text-slate-400 block leading-none">Tuntas</span>
-              <span id="track-completed-count" class="text-xs sm:text-sm font-black text-emerald-400 font-mono truncate block">0 Level</span>
+              <span id="track-completed-count"
+                class="text-xs sm:text-sm font-black text-emerald-400 font-mono truncate block">0 Level</span>
             </div>
           </div>
-          <div class="px-3 py-2 rounded-2xl bg-slate-900/90 border border-slate-800/90 flex items-center gap-2.5 shadow-sm">
+          <div
+            class="px-3 py-2 rounded-2xl bg-slate-900/90 border border-slate-800/90 flex items-center gap-2.5 shadow-sm">
             <i class="fa-solid fa-star text-amber-400 text-sm"></i>
             <div class="text-left min-w-0">
               <span class="text-[9px] uppercase font-bold text-slate-400 block leading-none">Bintang</span>
-              <span id="track-total-stars" class="text-xs sm:text-sm font-black text-amber-400 font-mono truncate block">0 ★</span>
+              <span id="track-total-stars"
+                class="text-xs sm:text-sm font-black text-amber-400 font-mono truncate block">0 ★</span>
             </div>
           </div>
-          <div class="px-3 py-2 rounded-2xl bg-slate-900/90 border border-slate-800/90 flex items-center gap-2.5 shadow-sm">
+          <div
+            class="px-3 py-2 rounded-2xl bg-slate-900/90 border border-slate-800/90 flex items-center gap-2.5 shadow-sm">
             <i class="fa-solid fa-truck-fast text-cyan-400 text-sm"></i>
             <div class="text-left min-w-0">
               <span class="text-[9px] uppercase font-bold text-slate-400 block leading-none">Posisi</span>
-              <span id="track-active-pos" class="text-xs sm:text-sm font-black text-cyan-300 font-mono truncate block">Lvl 1</span>
+              <span id="track-active-pos"
+                class="text-xs sm:text-sm font-black text-cyan-300 font-mono truncate block">Lvl 1</span>
             </div>
           </div>
         </div>
 
         <!-- Viewport Scrollable Peta Jalur (Winding Road) -->
-        <div id="level-track-scroll" class="flex-1 min-h-0 overflow-y-auto custom-scrollbar rounded-2xl map-grid-bg border border-slate-800/90 relative p-3 sm:p-4">
+        <div id="level-track-scroll"
+          class="flex-1 min-h-0 overflow-y-auto custom-scrollbar rounded-2xl map-grid-bg border border-slate-800/90 relative p-3 sm:p-4">
           <div id="level-track-canvas" class="relative w-full mx-auto">
             <!-- SVG Road Connectors & Level Nodes di-render otomatis via JS renderLevelTrackMap() -->
           </div>
@@ -261,14 +333,20 @@
           <!-- Dua Tombol Aksi Sejajar: Level Terakhir & Lokasi Kurir -->
           <div class="grid grid-cols-2 gap-2.5">
             <!-- Tombol Level Aktif Terakhir -->
-            <button id="btn-jump-latest-level" type="button" class="py-2.5 sm:py-3 px-3.5 rounded-2xl bg-gradient-to-r from-amber-500/20 to-orange-500/20 hover:from-amber-500/35 hover:to-orange-500/35 text-amber-300 hover:text-amber-200 border border-amber-500/50 hover:border-amber-400 font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all cursor-pointer shadow-lg shadow-amber-950/40 active:scale-95" title="Lompat dan pilih level aktif terakhir yang sudah terbuka">
+            <button id="btn-jump-latest-level" type="button"
+              class="py-2.5 sm:py-3 px-3.5 rounded-2xl bg-gradient-to-r from-amber-500/20 to-orange-500/20 hover:from-amber-500/35 hover:to-orange-500/35 text-amber-300 hover:text-amber-200 border border-amber-500/50 hover:border-amber-400 font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all cursor-pointer shadow-lg shadow-amber-950/40 active:scale-95"
+              title="Lompat dan pilih level aktif terakhir yang sudah terbuka">
               <i class="fa-solid fa-flag-checkered text-amber-400"></i>
               <span class="whitespace-nowrap">Level Terakhir</span>
-              <span id="btn-latest-lvl-label" class="px-2 py-0.5 rounded-lg bg-amber-500/30 text-amber-200 font-mono text-[11px] font-black">Lvl 1</span>
+              <span id="btn-latest-lvl-label"
+                class="px-2 py-0.5 rounded-lg bg-amber-500/30 text-amber-200 font-mono text-[11px] font-black">Lvl
+                1</span>
             </button>
 
             <!-- Tombol Lokasi Kurir -->
-            <button id="btn-center-track" type="button" class="py-2.5 sm:py-3 px-3.5 rounded-2xl bg-slate-800/90 hover:bg-slate-700/90 text-cyan-300 hover:text-cyan-200 border border-cyan-500/40 hover:border-cyan-400 font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all cursor-pointer shadow-lg shadow-cyan-950/40 active:scale-95" title="Fokuskan tampilan ke posisi kurir saat ini">
+            <button id="btn-center-track" type="button"
+              class="py-2.5 sm:py-3 px-3.5 rounded-2xl bg-slate-800/90 hover:bg-slate-700/90 text-cyan-300 hover:text-cyan-200 border border-cyan-500/40 hover:border-cyan-400 font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all cursor-pointer shadow-lg shadow-cyan-950/40 active:scale-95"
+              title="Fokuskan tampilan ke posisi kurir saat ini">
               <i class="fa-solid fa-location-crosshairs text-cyan-400"></i>
               <span class="whitespace-nowrap">Lokasi Kurir</span>
             </button>
@@ -276,33 +354,46 @@
 
           <!-- Keterangan Legend Status -->
           <div class="flex items-center justify-between px-1.5 text-[11px] text-slate-400">
-            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-emerald-400 inline-block shadow-sm shadow-emerald-400/50"></span> Selesai</span>
-            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-cyan-400 inline-block animate-ping shadow-sm shadow-cyan-400/50"></span> Aktif</span>
-            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-slate-600 inline-block"></span> Terkunci</span>
+            <span class="flex items-center gap-1.5"><span
+                class="w-2.5 h-2.5 rounded-full bg-emerald-400 inline-block shadow-sm shadow-emerald-400/50"></span>
+              Selesai</span>
+            <span class="flex items-center gap-1.5"><span
+                class="w-2.5 h-2.5 rounded-full bg-cyan-400 inline-block animate-ping shadow-sm shadow-cyan-400/50"></span>
+              Aktif</span>
+            <span class="flex items-center gap-1.5"><span
+                class="w-2.5 h-2.5 rounded-full bg-slate-600 inline-block"></span> Terkunci</span>
           </div>
         </div>
       </aside>
 
       <!-- BAGIAN KANAN: MODAL UTAMA WAREHOUSE EXPRESS 3D -->
-      <div class="glass-card flex-1 min-w-[320px] max-w-2xl max-h-[54vh] lg:max-h-[88vh] overflow-y-auto custom-scrollbar rounded-3xl p-6 sm:p-7 md:p-8 text-center relative border-cyan-500/40 shadow-2xl flex flex-col justify-between order-1 lg:order-2">
+      <div
+        class="glass-card flex-1 min-w-[320px] max-w-2xl max-h-[54vh] lg:max-h-[88vh] overflow-y-auto custom-scrollbar rounded-3xl p-6 sm:p-7 md:p-8 text-center relative border-cyan-500/40 shadow-2xl flex flex-col justify-between order-1 lg:order-2">
         <div>
-          <div class="w-16 h-16 rounded-2xl bg-gradient-to-tr from-cyan-600 to-indigo-600 mx-auto flex items-center justify-center text-white text-2xl shadow-xl shadow-cyan-500/30 mb-4">
+          <div
+            class="w-16 h-16 rounded-2xl bg-gradient-to-tr from-cyan-600 to-indigo-600 mx-auto flex items-center justify-center text-white text-2xl shadow-xl shadow-cyan-500/30 mb-4">
             <i id="modal-header-icon" class="fa-solid fa-truck-fast"></i>
           </div>
 
-          <h1 id="modal-title" class="text-2xl md:text-3xl font-black text-white tracking-tight mb-1">WAREHOUSE EXPRESS 3D</h1>
+          <h1 id="modal-title" class="text-2xl md:text-3xl font-black text-white tracking-tight mb-1">WAREHOUSE EXPRESS
+            3D</h1>
           <p id="modal-subtitle" class="text-slate-300 text-xs md:text-sm mb-6">
-            Antarkan paket dari Gudang ke warga di pinggir jalan! Gunakan jalur Aspal, Beton, atau Tanah untuk laju optimal.
+            Antarkan paket dari Gudang ke warga di pinggir jalan! Gunakan jalur Aspal, Beton, atau Tanah untuk laju
+            optimal.
           </p>
 
           <!-- Gaji Didapat di Level Ini Banner (Hanya muncul saat level selesai) -->
-          <div id="modal-level-earnings-card" class="hidden mb-4 p-4 rounded-2xl bg-gradient-to-r from-emerald-950/90 via-slate-900/90 to-teal-950/90 border border-emerald-500/50 shadow-xl flex items-center justify-between text-left">
+          <div id="modal-level-earnings-card"
+            class="hidden mb-4 p-4 rounded-2xl bg-gradient-to-r from-emerald-950/90 via-slate-900/90 to-teal-950/90 border border-emerald-500/50 shadow-xl flex items-center justify-between text-left">
             <div class="flex items-center gap-3">
-              <div class="w-12 h-12 rounded-2xl bg-emerald-500/20 border border-emerald-500/50 flex items-center justify-center text-emerald-400 text-xl shadow-lg shadow-emerald-950/40">
+              <div
+                class="w-12 h-12 rounded-2xl bg-emerald-500/20 border border-emerald-500/50 flex items-center justify-center text-emerald-400 text-xl shadow-lg shadow-emerald-950/40">
                 <i class="fa-solid fa-hand-holding-dollar"></i>
               </div>
               <div>
-                <span id="stat-level-earnings-title" class="text-[10px] uppercase font-black text-emerald-300 tracking-wider block">Gaji Didapat Level Ini</span>
+                <span id="stat-level-earnings-title"
+                  class="text-[10px] uppercase font-black text-emerald-300 tracking-wider block">Gaji Didapat Level
+                  Ini</span>
                 <span id="stat-level-earnings" class="text-2xl font-black text-emerald-400 font-mono">+Rp 0</span>
               </div>
             </div>
@@ -318,7 +409,8 @@
             <div class="p-3 rounded-2xl bg-slate-900/80 border border-slate-800">
               <span class="text-[10px] uppercase font-bold text-slate-400 block">Distrik Aktif</span>
               <span id="stat-level-text" class="text-lg font-black text-cyan-400 font-mono">Level 1</span>
-              <span id="stat-quota-badge" class="text-[11px] text-emerald-400 block font-semibold">Target: 2 Paket</span>
+              <span id="stat-quota-badge" class="text-[11px] text-emerald-400 block font-semibold">Target: 2
+                Paket</span>
             </div>
             <div class="p-3 rounded-2xl bg-slate-900/80 border border-slate-800">
               <span class="text-[10px] uppercase font-bold text-slate-400 block">Jaringan Rute</span>
@@ -335,7 +427,8 @@
               <div class="flex items-center gap-1.5 mt-0.5">
                 <span id="stat-rating" class="text-lg font-black text-amber-400 font-mono">5.0</span>
                 <div id="stat-rating-stars" class="text-amber-400 text-xs flex gap-0.5">
-                  <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                    class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
                 </div>
               </div>
               <span id="stat-rating-feedback" class="text-[10px] text-slate-400 block">Layanan Prima</span>
@@ -345,12 +438,15 @@
 
         <div>
           <!-- Action Button -->
-          <button id="btn-start-game" class="w-full py-4 rounded-2xl bg-gradient-to-r from-cyan-500 via-blue-600 to-emerald-500 text-white font-extrabold text-sm md:text-base tracking-wide shadow-xl hover:brightness-110 active:scale-[0.98] transition-all flex items-center justify-center gap-3 cursor-pointer">
+          <button id="btn-start-game"
+            class="w-full py-4 rounded-2xl bg-gradient-to-r from-cyan-500 via-blue-600 to-emerald-500 text-white font-extrabold text-sm md:text-base tracking-wide shadow-xl hover:brightness-110 active:scale-[0.98] transition-all flex items-center justify-center gap-3 cursor-pointer">
             <i class="fa-solid fa-play"></i>
-            <span id="btn-start-label">MULAI SHIFT LEVEL 1</span><span class="text-[10px] font-mono font-black px-2 py-0.5 rounded bg-black/30 text-white border border-white/30 ml-2">ENTER</span>
+            <span id="btn-start-label">MULAI SHIFT LEVEL 1</span><span
+              class="text-[10px] font-mono font-black px-2 py-0.5 rounded bg-black/30 text-white border border-white/30 ml-2">ENTER</span>
           </button>
 
-          <button id="btn-open-shop-start" class="w-full mt-2.5 py-3 rounded-2xl glass-card bg-slate-900/90 hover:bg-slate-800/90 border border-cyan-500/40 text-cyan-300 font-bold text-xs md:text-sm tracking-wide shadow-lg active:scale-[0.98] transition-all flex items-center justify-center gap-2.5 cursor-pointer">
+          <button id="btn-open-shop-start"
+            class="w-full mt-2.5 py-3 rounded-2xl glass-card bg-slate-900/90 hover:bg-slate-800/90 border border-cyan-500/40 text-cyan-300 font-bold text-xs md:text-sm tracking-wide shadow-lg active:scale-[0.98] transition-all flex items-center justify-center gap-2.5 cursor-pointer">
             <i class="fa-solid fa-store text-cyan-400"></i>
             <span>DEALER TOKO MOBIL & GUDANG ASET</span>
           </button>
@@ -361,10 +457,13 @@
   </div>
 
   <!-- PAUSE MENU MODAL -->
-  <div id="pause-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-black/85 backdrop-blur-md">
-    <div class="glass-card w-full max-w-md max-h-[92vh] overflow-y-auto custom-scrollbar rounded-3xl p-5 sm:p-6 md:p-8 text-center relative border-amber-500/50 shadow-2xl">
+  <div id="pause-modal"
+    class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-black/85 backdrop-blur-md">
+    <div
+      class="glass-card w-full max-w-md max-h-[92vh] overflow-y-auto custom-scrollbar rounded-3xl p-5 sm:p-6 md:p-8 text-center relative border-amber-500/50 shadow-2xl">
       <!-- Icon Header -->
-      <div class="w-16 h-16 rounded-2xl bg-gradient-to-tr from-amber-600 to-orange-500 mx-auto flex items-center justify-center text-white text-2xl shadow-xl shadow-amber-500/30 mb-3">
+      <div
+        class="w-16 h-16 rounded-2xl bg-gradient-to-tr from-amber-600 to-orange-500 mx-auto flex items-center justify-center text-white text-2xl shadow-xl shadow-amber-500/30 mb-3">
         <i class="fa-solid fa-pause"></i>
       </div>
 
@@ -381,7 +480,8 @@
         </div>
         <div>
           <span class="text-[9px] uppercase font-bold text-slate-400 block">Kemajuan Kuota</span>
-          <span id="pause-quota-info" class="text-xs sm:text-sm font-black text-emerald-400 font-mono">0 / 2 Paket</span>
+          <span id="pause-quota-info" class="text-xs sm:text-sm font-black text-emerald-400 font-mono">0 / 2
+            Paket</span>
         </div>
         <div>
           <span class="text-[9px] uppercase font-bold text-slate-400 block">Gaji Level Ini</span>
@@ -400,87 +500,111 @@
       <!-- Action Buttons -->
       <div class="flex flex-col gap-2.5">
         <!-- 1. Resume -->
-        <button id="btn-pause-resume" class="w-full py-3.5 px-4 rounded-2xl bg-gradient-to-r from-emerald-500 to-cyan-600 text-white font-extrabold text-sm tracking-wide shadow-lg hover:brightness-110 active:scale-[0.98] transition-all flex items-center justify-between cursor-pointer" title="Lanjutkan Shift (ESC)">
+        <button id="btn-pause-resume"
+          class="w-full py-3.5 px-4 rounded-2xl bg-gradient-to-r from-emerald-500 to-cyan-600 text-white font-extrabold text-sm tracking-wide shadow-lg hover:brightness-110 active:scale-[0.98] transition-all flex items-center justify-between cursor-pointer"
+          title="Lanjutkan Shift (ESC)">
           <div class="flex items-center gap-2">
             <i class="fa-solid fa-play"></i>
             <span>LANJUTKAN (RESUME)</span>
           </div>
-          <span class="text-[10px] font-mono font-black px-2 py-0.5 rounded bg-black/40 text-emerald-100 border border-emerald-300/40">ESC</span>
+          <span
+            class="text-[10px] font-mono font-black px-2 py-0.5 rounded bg-black/40 text-emerald-100 border border-emerald-300/40">ESC</span>
         </button>
 
         <!-- 2. Restart / Reapply Level -->
-        <button id="btn-pause-restart" class="w-full py-3.5 px-4 rounded-2xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-amber-300 font-bold text-sm tracking-wide active:scale-[0.98] transition-all flex items-center justify-between cursor-pointer" title="Restart Level Ini (R)">
+        <button id="btn-pause-restart"
+          class="w-full py-3.5 px-4 rounded-2xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-amber-300 font-bold text-sm tracking-wide active:scale-[0.98] transition-all flex items-center justify-between cursor-pointer"
+          title="Restart Level Ini (R)">
           <div class="flex items-center gap-2">
             <i class="fa-solid fa-rotate-right text-amber-400"></i>
             <span>RESTART LEVEL INI</span>
           </div>
-          <span class="text-[10px] font-mono font-black px-2 py-0.5 rounded bg-black/40 text-amber-200 border border-amber-400/40">R</span>
+          <span
+            class="text-[10px] font-mono font-black px-2 py-0.5 rounded bg-black/40 text-amber-200 border border-amber-400/40">R</span>
         </button>
 
         <!-- 3. Exit to Main Menu -->
-        <button id="btn-pause-exit" class="w-full py-3.5 px-4 rounded-2xl bg-rose-950/50 hover:bg-rose-900/60 border border-rose-500/40 text-rose-300 font-bold text-sm tracking-wide active:scale-[0.98] transition-all flex items-center justify-between cursor-pointer" title="Keluar ke Halaman Utama (Q)">
+        <button id="btn-pause-exit"
+          class="w-full py-3.5 px-4 rounded-2xl bg-rose-950/50 hover:bg-rose-900/60 border border-rose-500/40 text-rose-300 font-bold text-sm tracking-wide active:scale-[0.98] transition-all flex items-center justify-between cursor-pointer"
+          title="Keluar ke Halaman Utama (Q)">
           <div class="flex items-center gap-2">
             <i class="fa-solid fa-house-chimney text-rose-400"></i>
             <span>KELUAR KE HALAMAN UTAMA</span>
           </div>
-          <span class="text-[10px] font-mono font-black px-2 py-0.5 rounded bg-black/40 text-rose-200 border border-rose-500/40">Q</span>
+          <span
+            class="text-[10px] font-mono font-black px-2 py-0.5 rounded bg-black/40 text-rose-200 border border-rose-500/40">Q</span>
         </button>
       </div>
     </div>
   </div>
 
   <!-- VEHICLE DEALERSHIP & GARAGE SHOP MODAL -->
-  <div id="shop-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-2 sm:p-4 md:p-6 bg-black/85 backdrop-blur-md">
-    <div class="glass-card w-full max-w-4xl max-h-[92vh] sm:max-h-[88vh] rounded-3xl p-4 sm:p-6 flex flex-col relative border-cyan-500/50 shadow-2xl overflow-hidden my-auto">
+  <div id="shop-modal"
+    class="fixed inset-0 z-50 hidden flex items-center justify-center p-2 sm:p-4 md:p-6 bg-black/85 backdrop-blur-md">
+    <div
+      class="glass-card w-full max-w-4xl max-h-[92vh] sm:max-h-[88vh] rounded-3xl p-4 sm:p-6 flex flex-col relative border-cyan-500/50 shadow-2xl overflow-hidden my-auto">
       <!-- Modal Top Header -->
       <div class="flex items-center justify-between pb-3 sm:pb-4 border-b border-slate-800 gap-3 shrink-0">
         <div class="flex items-center gap-3">
-          <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-gradient-to-tr from-cyan-600 to-indigo-600 flex items-center justify-center text-white text-lg sm:text-xl shadow-lg shadow-cyan-500/30 shrink-0">
+          <div
+            class="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-gradient-to-tr from-cyan-600 to-indigo-600 flex items-center justify-center text-white text-lg sm:text-xl shadow-lg shadow-cyan-500/30 shrink-0">
             <i class="fa-solid fa-store"></i>
           </div>
           <div>
             <div class="flex items-center gap-2">
               <h2 class="text-base sm:text-xl md:text-2xl font-black text-white tracking-tight">DEALER ARMADA KURIR</h2>
-              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-500/40">Toko Kendaraan</span>
+              <span
+                class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-500/40">Toko
+                Kendaraan</span>
             </div>
-            <p class="text-slate-400 text-[11px] sm:text-xs">Beli armada pengiriman baru dengan kapasitas muatan lebih banyak & akselerasi lebih lincah!</p>
+            <p class="text-slate-400 text-[11px] sm:text-xs">Beli armada pengiriman baru dengan kapasitas muatan lebih
+              banyak & akselerasi lebih lincah!</p>
           </div>
         </div>
 
         <div class="flex items-center gap-2 sm:gap-2.5">
           <!-- Live Balance Badge -->
-          <div class="glass-card px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-2xl border-emerald-500/50 bg-emerald-950/40 flex items-center gap-2">
+          <div
+            class="glass-card px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-2xl border-emerald-500/50 bg-emerald-950/40 flex items-center gap-2">
             <span class="text-xs font-black text-emerald-400 font-mono">Rp</span>
             <div class="text-right">
-              <span class="text-[8px] sm:text-[9px] uppercase font-bold text-slate-400 block leading-none">Saldo Kas Kurir</span>
-              <span id="shop-salary-display" class="text-xs sm:text-sm md:text-base font-black text-emerald-300 font-mono">0</span>
+              <span class="text-[8px] sm:text-[9px] uppercase font-bold text-slate-400 block leading-none">Saldo Kas
+                Kurir</span>
+              <span id="shop-salary-display"
+                class="text-xs sm:text-sm md:text-base font-black text-emerald-300 font-mono">0</span>
             </div>
           </div>
 
           <!-- Close Shop Button -->
-          <button id="btn-close-shop" class="w-9 h-9 sm:w-10 sm:h-10 rounded-2xl glass-card bg-slate-800/80 hover:bg-slate-700 text-slate-300 hover:text-white flex items-center justify-center transition-all cursor-pointer">
+          <button id="btn-close-shop"
+            class="w-9 h-9 sm:w-10 sm:h-10 rounded-2xl glass-card bg-slate-800/80 hover:bg-slate-700 text-slate-300 hover:text-white flex items-center justify-center transition-all cursor-pointer">
             <i class="fa-solid fa-xmark text-base sm:text-lg"></i>
           </button>
         </div>
       </div>
 
       <!-- Vehicle Catalog Grid -->
-      <div id="shop-vehicles-grid" class="flex-1 min-h-0 overflow-y-auto custom-scrollbar my-3 pr-1 sm:pr-2 grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-3.5 pb-2">
+      <div id="shop-vehicles-grid"
+        class="flex-1 min-h-0 overflow-y-auto custom-scrollbar my-3 pr-1 sm:pr-2 grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-3.5 pb-2">
         <!-- Rendered by renderShopCatalog() -->
       </div>
 
       <!-- Shop Footer Info & Reset Save Option -->
-      <div class="pt-3 border-t border-slate-800/90 flex flex-wrap items-center justify-between gap-2.5 text-xs shrink-0">
+      <div
+        class="pt-3 border-t border-slate-800/90 flex flex-wrap items-center justify-between gap-2.5 text-xs shrink-0">
         <div class="flex items-center gap-2 text-slate-400 text-[11px] sm:text-xs">
           <i class="fa-solid fa-floppy-disk text-cyan-400"></i>
           <span>Level, Gaji Kurir, dan Aset Mobil tersimpan otomatis di browser lokal Anda.</span>
         </div>
         <div class="flex items-center gap-2">
-          <button id="btn-reset-save" class="px-3 py-1.5 rounded-xl bg-rose-950/40 hover:bg-rose-900/60 border border-rose-500/30 text-rose-300 text-[11px] font-bold transition-all cursor-pointer flex items-center gap-1.5" title="Hapus data simpanan lokal dan mulai ulang dari Level 1">
+          <button id="btn-reset-save"
+            class="px-3 py-1.5 rounded-xl bg-rose-950/40 hover:bg-rose-900/60 border border-rose-500/30 text-rose-300 text-[11px] font-bold transition-all cursor-pointer flex items-center gap-1.5"
+            title="Hapus data simpanan lokal dan mulai ulang dari Level 1">
             <i class="fa-solid fa-rotate-left text-xs"></i>
             <span>Reset Progres</span>
           </button>
-          <button id="btn-close-shop-footer" class="px-4 sm:px-5 py-1.5 sm:py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs transition-all cursor-pointer">
+          <button id="btn-close-shop-footer"
+            class="px-4 sm:px-5 py-1.5 sm:py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs transition-all cursor-pointer">
             Tutup Toko
           </button>
         </div>
@@ -507,7 +631,7 @@
       init() {
         if (this.ready) {
           if (this.ctx && this.ctx.state === 'suspended') {
-            this.ctx.resume().catch(() => {});
+            this.ctx.resume().catch(() => { });
           }
           return;
         }
@@ -570,7 +694,7 @@
           g.connect(this.ctx.destination);
           osc.start(now);
           osc.stop(now + duration + 0.01);
-        } catch (e) {}
+        } catch (e) { }
       }
 
       playSuccess() {
@@ -596,7 +720,7 @@
           gain.connect(this.ctx.destination);
           osc.start(now);
           osc.stop(now + 0.33);
-        } catch (e) {}
+        } catch (e) { }
       }
 
       playHorn() {
@@ -616,7 +740,7 @@
             osc.start(now);
             osc.stop(now + 0.39);
           });
-        } catch (e) {}
+        } catch (e) { }
       }
 
       playAnimalAlert() {
@@ -635,7 +759,7 @@
           g.connect(this.ctx.destination);
           osc.start(now);
           osc.stop(now + 0.19);
-        } catch (e) {}
+        } catch (e) { }
       }
 
       playEmergencySiren() {
@@ -655,7 +779,7 @@
           g.connect(this.ctx.destination);
           osc.start(now);
           osc.stop(now + 0.49);
-        } catch (e) {}
+        } catch (e) { }
       }
     }
 
@@ -669,7 +793,7 @@
     function createRng(seed) {
       let s = Math.abs(seed) % 2147483647;
       if (s === 0) s = 123456;
-      return function() {
+      return function () {
         s = (s * 16807) % 2147483647;
         return (s - 1) / 2147483646;
       };
@@ -717,17 +841,17 @@
         const type = types[idx % types.length];
         if (idx < 2) {
           // Koridor Barat: Dataran Rendah / Ground Level (y = 0)
-          roads.push({ tag: `avenue_${idx}`, type, minX: cx - w/2, maxX: cx + w/2, minZ: minZBound, maxZ: maxZBound, y: 0 });
+          roads.push({ tag: `avenue_${idx}`, type, minX: cx - w / 2, maxX: cx + w / 2, minZ: minZBound, maxZ: maxZBound, y: 0 });
         } else {
           // Koridor Timur: Jalur Arteri Terintegrasi Penuh
           // a. Bagian Dataran Rendah Selatan (Ground y = 0, dari z = -6 ke batas selatan)
-          roads.push({ tag: `avenue_${idx}_south`, type, minX: cx - w/2, maxX: cx + w/2, minZ: -6, maxZ: maxZBound, y: 0 });
+          roads.push({ tag: `avenue_${idx}_south`, type, minX: cx - w / 2, maxX: cx + w / 2, minZ: -6, maxZ: maxZBound, y: 0 });
           // b. Tanjakan Lebar Mulus Naik ke Bukit (Ramp y: 0 -> 3.6, dari z = -6 ke z = -18)
           roads.push({
             tag: `avenue_${idx}_ramp`,
             type,
-            minX: cx - w/2,
-            maxX: cx + w/2,
+            minX: cx - w / 2,
+            maxX: cx + w / 2,
             minZ: -18,
             maxZ: -6,
             isRamp: true,
@@ -739,8 +863,8 @@
           roads.push({
             tag: `avenue_${idx}_north`,
             type,
-            minX: cx - w/2,
-            maxX: cx + w/2,
+            minX: cx - w / 2,
+            maxX: cx + w / 2,
             minZ: minZBound,
             maxZ: -18,
             y: PLATEAU_CONFIG.height,
@@ -1968,9 +2092,9 @@
 
     const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
     renderer.setSize(window.innerWidth, window.innerHeight);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
     renderer.shadowMap.enabled = true;
-    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.shadowMap.type = THREE.PCFShadowMap;
     container.appendChild(renderer.domElement);
 
     const ambientLight = new THREE.AmbientLight(0xffffff, 0.72);
@@ -2183,13 +2307,12 @@
 
           <div
             onclick="${canSelect ? `selectLevelFromTrack(${n.lvl})` : ''}"
-            class="absolute -translate-y-1/2 z-10 p-2.5 sm:p-3 rounded-2xl border transition-all duration-200 ${
-              n.isCurrentSelected
-                ? 'bg-gradient-to-r from-cyan-950/95 to-slate-900/95 border-cyan-400/90 shadow-xl shadow-cyan-950/60 ring-2 ring-cyan-500/30'
-                : canSelect
-                ? 'bg-slate-900/90 hover:bg-slate-800/95 border-slate-700/80 hover:border-slate-500 cursor-pointer shadow-lg hover:shadow-cyan-950/30 hover:scale-[1.02]'
-                : 'bg-slate-950/70 border-slate-800/50 opacity-60'
-            }"
+            class="absolute -translate-y-1/2 z-10 p-2.5 sm:p-3 rounded-2xl border transition-all duration-200 ${n.isCurrentSelected
+            ? 'bg-gradient-to-r from-cyan-950/95 to-slate-900/95 border-cyan-400/90 shadow-xl shadow-cyan-950/60 ring-2 ring-cyan-500/30'
+            : canSelect
+              ? 'bg-slate-900/90 hover:bg-slate-800/95 border-slate-700/80 hover:border-slate-500 cursor-pointer shadow-lg hover:shadow-cyan-950/30 hover:scale-[1.02]'
+              : 'bg-slate-950/70 border-slate-800/50 opacity-60'
+          }"
             style="top: ${n.y}px; ${cardAlignStyle}"
           >
             <div class="flex items-center gap-2 mb-0.5 ${n.isLeft ? 'flex-row text-left' : 'flex-row-reverse text-right'}">
@@ -2235,7 +2358,7 @@
     }
 
     // Memungkinkan pemain mengklik level mana saja yang sudah terbuka di Peta Jalur Kiri
-    window.selectLevelFromTrack = function(lvlId) {
+    window.selectLevelFromTrack = function (lvlId) {
       const highestLvl = Math.max(state.highestUnlockedLevel || 1, state.level || 1);
       if (lvlId > highestLvl) {
         sound.playBeep(220, 0.15, 'sawtooth', 0.1);
@@ -4033,65 +4156,119 @@
     }
 
     /* =========================================================================
-       PENYIMPANAN LOCALSTORAGE & FUNGSI DEALER TOKO MOBIL
+       AUTENTIKASI JWT (IN-MEMORY) & PENYIMPANAN API BACKEND (TANPA LOCALSTORAGE)
        ========================================================================= */
-    function saveGameData() {
+    window.AUTH_TOKENS = {
+      accessToken: null,
+      refreshToken: null,
+      playerName: null,
+      email: null,
+      avatarUrl: null
+    };
+
+    async function refreshAccessToken() {
       try {
-        const data = {
-          level: state.level || 1,
-          highestUnlockedLevel: Math.max(state.highestUnlockedLevel || 1, state.level || 1),
-          levelRecords: state.levelRecords || {},
-          totalCash: state.totalCash || 0,
-          lastLevelSummary: state.lastLevelSummary || null,
-          ownedVehicles: state.ownedVehicles || ['starter_pickup'],
-          equippedVehicle: state.equippedVehicle || 'starter_pickup',
-          savedAt: Date.now()
-        };
-        localStorage.setItem(SAVE_STORAGE_KEY, JSON.stringify(data));
+        const res = await fetch(window.GAME_CONFIG.ENDPOINTS.AUTH_REFRESH, {
+          method: 'POST',
+          credentials: 'include',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ refreshToken: window.AUTH_TOKENS.refreshToken || '' })
+        });
+        if (!res.ok) return false;
+        const json = await res.json();
+        if (json.success && json.accessToken) {
+          window.AUTH_TOKENS.accessToken = json.accessToken;
+          if (json.refreshToken) window.AUTH_TOKENS.refreshToken = json.refreshToken;
+          if (json.profile) {
+            window.AUTH_TOKENS.playerName = json.profile.playerName || 'Kurir Google';
+            window.AUTH_TOKENS.email = json.profile.email || '';
+            window.AUTH_TOKENS.avatarUrl = json.profile.avatarUrl || '';
+            applyProfileFromServer(json.profile);
+          }
+          return true;
+        }
       } catch (e) {
-        console.warn('Gagal menyimpan ke localStorage:', e);
+        console.warn('Gagal refresh token:', e);
+      }
+      return false;
+    }
+
+    async function apiFetch(url, options = {}) {
+      const headers = Object.assign({ 'Content-Type': 'application/json' }, options.headers || {});
+      if (window.AUTH_TOKENS.accessToken) {
+        headers['Authorization'] = `Bearer ${window.AUTH_TOKENS.accessToken}`;
+      }
+      let res = await fetch(url, Object.assign({}, options, { headers }));
+      if (res.status === 401 && window.AUTH_TOKENS.refreshToken) {
+        const refreshed = await refreshAccessToken();
+        if (refreshed) {
+          headers['Authorization'] = `Bearer ${window.AUTH_TOKENS.accessToken}`;
+          res = await fetch(url, Object.assign({}, options, { headers }));
+        }
+      }
+      return res;
+    }
+
+    function applyProfileFromServer(data) {
+      if (!data || typeof data !== 'object') return;
+      if (typeof data.currentLevel === 'number' && data.currentLevel >= 1) state.level = data.currentLevel;
+      state.highestUnlockedLevel = Math.max(
+        typeof data.highestUnlockedLevel === 'number' ? data.highestUnlockedLevel : 1,
+        state.level || 1
+      );
+      if (data.levelRecords && typeof data.levelRecords === 'object') {
+        state.levelRecords = data.levelRecords;
+      }
+      if (typeof data.totalSalary === 'number') state.totalCash = data.totalSalary;
+      if (Array.isArray(data.purchasedVehicles) && data.purchasedVehicles.length > 0) {
+        state.ownedVehicles = data.purchasedVehicles;
+      }
+      if (data.equippedVehicle && VEHICLES[data.equippedVehicle]) {
+        state.equippedVehicle = data.equippedVehicle;
+        applyEquippedVehicle(data.equippedVehicle);
       }
     }
 
-    function loadSavedGameData() {
+    async function saveGameData() {
+      if (!window.AUTH_TOKENS.accessToken) return;
       try {
-        const raw = localStorage.getItem(SAVE_STORAGE_KEY);
-        if (!raw) return null;
-        const data = JSON.parse(raw);
-        if (data && typeof data === 'object') {
-          if (typeof data.level === 'number' && data.level >= 1) state.level = data.level;
-          state.highestUnlockedLevel = Math.max(
-            typeof data.highestUnlockedLevel === 'number' ? data.highestUnlockedLevel : 1,
-            state.level || 1
-          );
-          if (data.levelRecords && typeof data.levelRecords === 'object') {
-            state.levelRecords = data.levelRecords;
-          }
-          if (typeof data.totalCash === 'number') state.totalCash = data.totalCash;
-          if (data.lastLevelSummary && typeof data.lastLevelSummary === 'object') {
-            state.lastLevelSummary = data.lastLevelSummary;
-          }
-          if (Array.isArray(data.ownedVehicles) && data.ownedVehicles.length > 0) {
-            state.ownedVehicles = data.ownedVehicles;
-          }
-          if (data.equippedVehicle && VEHICLES[data.equippedVehicle]) {
-            state.equippedVehicle = data.equippedVehicle;
-          }
-          return data;
+        const payload = {
+          currentLevel: state.level || 1,
+          highestUnlockedLevel: Math.max(state.highestUnlockedLevel || 1, state.level || 1),
+          levelRecords: state.levelRecords || {},
+          totalSalary: state.totalCash || 0,
+          purchasedVehicles: state.ownedVehicles || ['starter_pickup'],
+          equippedVehicle: state.equippedVehicle || 'starter_pickup'
+        };
+        await apiFetch(window.GAME_CONFIG.ENDPOINTS.PLAYER_SAVE, {
+          method: 'POST',
+          body: JSON.stringify(payload)
+        });
+      } catch (e) {
+        console.warn('Gagal menyimpan data ke API Backend:', e);
+      }
+    }
+
+    async function loadSavedGameData() {
+      if (!window.AUTH_TOKENS.accessToken) return null;
+      try {
+        const res = await apiFetch(window.GAME_CONFIG.ENDPOINTS.PLAYER_LOAD, { method: 'GET' });
+        if (!res.ok) return null;
+        const json = await res.json();
+        if (json && json.exists && json.data) {
+          applyProfileFromServer(json.data);
+          return json.data;
         }
       } catch (e) {
-        console.warn('Gagal memuat save data:', e);
+        console.warn('Gagal memuat data dari API Backend:', e);
       }
       return null;
     }
 
-    function resetSaveData() {
-      if (!confirm('Apakah Anda yakin ingin mereset seluruh data lokal?\n\nLevel akan kembali ke 1, riwayat peta jalur direset, total saldo gaji kurir menjadi Rp 0, dan kendaraan kembali ke Carry Pickup 1.0 bawaan.')) {
+    async function resetSaveData() {
+      if (!confirm('Apakah Anda yakin ingin mereset seluruh data akun di server?\n\nLevel akan kembali ke 1, riwayat peta jalur direset, total saldo gaji kurir menjadi Rp 0, dan kendaraan kembali ke Carry Pickup 1.0 bawaan.')) {
         return;
       }
-      try {
-        localStorage.removeItem(SAVE_STORAGE_KEY);
-      } catch (e) {}
 
       state.level = 1;
       state.highestUnlockedLevel = 1;
@@ -4102,10 +4279,10 @@
       applyEquippedVehicle('starter_pickup');
 
       loadLevelSession(1);
-      saveGameData();
+      await saveGameData();
       renderShopCatalog();
       renderLevelTrackMap(true);
-      showToast('🔄 Seluruh data lokal & peta jalur berhasil direset ke Level 1!');
+      showToast('🔄 Seluruh data server berhasil direset ke Level 1!');
     }
 
     function applyEquippedVehicle(vehId) {
@@ -4182,15 +4359,14 @@
         const canAfford = state.totalCash >= veh.price;
 
         const card = document.createElement('div');
-        card.className = `p-3.5 sm:p-4 rounded-2xl glass-card transition-all relative overflow-hidden flex flex-col justify-between ${
-          isEquipped
-            ? 'border-emerald-500/60 bg-emerald-950/20 shadow-lg shadow-emerald-500/10'
-            : isOwned
+        card.className = `p-3.5 sm:p-4 rounded-2xl glass-card transition-all relative overflow-hidden flex flex-col justify-between ${isEquipped
+          ? 'border-emerald-500/60 bg-emerald-950/20 shadow-lg shadow-emerald-500/10'
+          : isOwned
             ? 'border-cyan-500/40 bg-slate-900/80 hover:border-cyan-400/60'
             : canAfford
-            ? 'border-amber-500/40 bg-slate-900/80 hover:border-amber-400/70'
-            : 'border-slate-800 bg-slate-900/50 opacity-90'
-        }`;
+              ? 'border-amber-500/40 bg-slate-900/80 hover:border-amber-400/70'
+              : 'border-slate-800 bg-slate-900/50 opacity-90'
+          }`;
 
         let actionButtonHtml = '';
         if (isEquipped) {
@@ -4259,7 +4435,7 @@
       });
     }
 
-    window.equipVehicle = function(vehId) {
+    window.equipVehicle = function (vehId) {
       if (!state.ownedVehicles.includes(vehId)) return;
       const veh = VEHICLES[vehId];
       if (!veh) return;
@@ -4271,7 +4447,7 @@
       renderShopCatalog();
     };
 
-    window.buyVehicle = function(vehId) {
+    window.buyVehicle = function (vehId) {
       const veh = VEHICLES[vehId];
       if (!veh) return;
       if (state.ownedVehicles.includes(vehId)) return;
@@ -5081,13 +5257,15 @@
     /* =========================================================================
        10. KONTROL KEYBOARD, TOUCH JOYSTICK & TOMBOL VERIFIKASI
        ========================================================================= */
-    document.addEventListener('click', () => {
+    document.addEventListener('click', (e) => {
+      if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.target.tagName === 'SELECT')) return;
       if (document.activeElement && document.activeElement.blur) {
         document.activeElement.blur();
       }
     });
 
     window.addEventListener('keydown', (e) => {
+      if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
       sound.init();
       const k = e.key.toLowerCase();
 
@@ -5192,7 +5370,7 @@
         sound.init();
         activeHoldPointerId = e.pointerId;
         state.isHoldingVerify = true;
-        try { el.setPointerCapture(e.pointerId); } catch (_) {}
+        try { el.setPointerCapture(e.pointerId); } catch (_) { }
       });
 
       const releaseVerify = (e) => {
@@ -5511,8 +5689,7 @@
       });
     }
 
-    function initGame() {
-      loadSavedGameData();
+    function startAuthenticatedGame() {
       applyEquippedVehicle(state.equippedVehicle);
       loadLevelSession(state.level);
       renderShopCatalog();
@@ -5521,11 +5698,328 @@
       animate(performance.now());
     }
 
+    async function initGame() {
+      const restored = await refreshAccessToken();
+      if (restored) {
+        if (typeof window.updateUserAvatarUI === 'function') {
+          window.updateUserAvatarUI();
+        }
+        window.showAuthModal(false);
+        startAuthenticatedGame();
+      } else {
+        showAuthModal(true);
+      }
+    }
+
     if (document.readyState === 'loading') {
       document.addEventListener('DOMContentLoaded', initGame);
     } else {
       initGame();
     }
   </script>
+
+  <!-- Modal Konfirmasi Logout (Senada dengan Tema Game) -->
+  <div id="logout-confirm-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-950/90 p-4">
+    <div class="glass-card w-full max-w-sm rounded-2xl p-6 border border-rose-500/30 shadow-2xl text-center">
+      <div class="w-12 h-12 rounded-2xl bg-rose-500/15 border border-rose-500/30 flex items-center justify-center mx-auto mb-3 text-rose-400">
+        <i class="fas fa-sign-out-alt text-xl"></i>
+      </div>
+      <h3 class="text-lg font-bold text-white">Konfirmasi Logout</h3>
+      <p class="text-xs text-slate-300 mt-1.5 leading-relaxed">
+        Apakah Anda yakin ingin keluar dari akun ini? Progres Anda sudah tersimpan aman di server.
+      </p>
+      <div class="mt-5 flex items-center gap-3">
+        <button id="btn-cancel-logout" type="button"
+          class="flex-1 py-2.5 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-bold transition cursor-pointer">
+          Batal
+        </button>
+        <button id="btn-confirm-logout" type="button"
+          class="flex-1 py-2.5 px-4 rounded-xl bg-gradient-to-r from-rose-500 to-red-600 hover:from-rose-400 hover:to-red-500 text-white text-xs font-bold shadow-lg transition cursor-pointer">
+          Ya, Keluar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Alert Konfirmasi Login Berhasil (Auto-close 15 detik + Progress Bar) -->
+  <div id="login-success-alert" class="hidden fixed bottom-4 right-4 z-50 w-80 sm:w-96 rounded-2xl bg-slate-900/95 border border-emerald-400/40 shadow-2xl overflow-hidden">
+    <div class="p-4 flex items-start gap-3">
+      <div class="w-9 h-9 rounded-xl bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center shrink-0 text-emerald-400">
+        <i class="fas fa-check-circle text-lg"></i>
+      </div>
+      <div class="flex-1 min-w-0">
+        <h4 class="text-sm font-bold text-white">Login Berhasil!</h4>
+        <p id="login-alert-msg" class="text-xs text-slate-300 mt-0.5 truncate">Selamat datang kembali, Kurir!</p>
+      </div>
+      <button id="btn-close-login-alert" type="button" title="Tutup"
+        class="text-slate-400 hover:text-white p-1 rounded-lg hover:bg-slate-800 transition cursor-pointer">
+        <i class="fas fa-times text-sm"></i>
+      </button>
+    </div>
+    <div class="w-full h-1 bg-slate-800">
+      <div id="login-alert-progress" class="h-full bg-gradient-to-r from-emerald-400 to-cyan-400" style="width: 100%;"></div>
+    </div>
+  </div>
+
+  <!-- Floating User Avatar & Profile Popover -->
+  <div id="user-avatar-widget" class="hidden fixed top-3 right-3 sm:top-4 sm:right-4 z-40">
+    <button id="btn-user-avatar" type="button" title="Profil Akun"
+      class="relative flex items-center gap-2 p-1 pr-3 rounded-full bg-slate-900/90 border border-cyan-400/40 hover:border-cyan-300 shadow-lg transition cursor-pointer">
+      <img id="user-avatar-img" src="" alt="Avatar" class="hidden w-8 h-8 rounded-full object-cover border border-cyan-400/50" />
+      <div id="user-avatar-fallback" class="w-8 h-8 rounded-full bg-gradient-to-br from-cyan-500 to-blue-600 flex items-center justify-center text-white font-bold text-xs">
+        K
+      </div>
+      <span id="user-avatar-short-name" class="text-xs font-semibold text-slate-100 max-w-[100px] truncate hidden sm:inline">Kurir</span>
+      <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 border-2 border-slate-900 absolute -bottom-0.5 left-7"></span>
+    </button>
+
+    <!-- Popover Detail Profil & Logout -->
+    <div id="user-profile-popover" class="hidden absolute right-0 mt-2 w-64 rounded-2xl bg-slate-900/95 border border-cyan-400/30 shadow-2xl p-4 text-left">
+      <div class="flex items-center gap-3 pb-3 border-b border-slate-800">
+        <img id="popover-avatar-img" src="" alt="Avatar" class="hidden w-10 h-10 rounded-full object-cover border border-cyan-400/50" />
+        <div id="popover-avatar-fallback" class="w-10 h-10 rounded-full bg-gradient-to-br from-cyan-500 to-blue-600 flex items-center justify-center text-white font-bold text-sm shrink-0">
+          K
+        </div>
+        <div class="min-w-0">
+          <p id="popover-user-name" class="text-sm font-bold text-white truncate">Kurir Google</p>
+          <p id="popover-user-email" class="text-xs text-slate-400 truncate">-</p>
+        </div>
+      </div>
+      <div class="pt-3">
+        <button id="btn-logout-account" type="button"
+          class="w-full py-2 px-3 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/40 text-rose-300 text-xs font-bold flex items-center justify-center gap-2 transition cursor-pointer">
+          <i class="fas fa-sign-out-alt"></i>
+          <span>Logout Akun</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Login Google SSO (JWT Access & Refresh Token) -->
+  <div id="auth-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/95 p-4">
+    <div class="glass-card w-full max-w-md rounded-2xl p-6 border border-cyan-400/30 shadow-2xl text-center">
+      <div class="mb-5">
+        <div class="w-12 h-12 rounded-2xl bg-cyan-500/15 border border-cyan-400/30 flex items-center justify-center mx-auto mb-3">
+          <i class="fas fa-truck-fast text-cyan-400 text-xl"></i>
+        </div>
+        <h2 class="text-xl font-bold text-white">Login Kurir Express 3D</h2>
+        <p class="text-xs text-slate-400 mt-1">Masuk dengan akun Google Anda. Progres & saldo disimpan aman di server via JWT.</p>
+      </div>
+
+      <div id="google-sso-container" class="flex flex-col items-center justify-center space-y-3 my-4">
+        <div id="google-signin-btn"></div>
+        <p id="google-config-warning" class="hidden text-xs text-amber-300 bg-amber-500/10 border border-amber-500/30 rounded-lg px-3 py-2 text-left">
+          ⚠️ <b>GOOGLE_CLIENT_ID</b> belum diatur di <code>frontend/js/config.js</code>. Isi Client ID Google OAuth Anda untuk mengaktifkan tombol Google Sign-In.
+        </p>
+      </div>
+
+      <p id="auth-error" class="hidden text-xs text-rose-400 bg-rose-500/10 border border-rose-500/30 rounded-lg px-3 py-2 mt-3"></p>
+    </div>
+  </div>
+
+  <script>
+    (function setupGoogleSSO() {
+      const modal = document.getElementById('auth-modal');
+      const errorEl = document.getElementById('auth-error');
+      const warningEl = document.getElementById('google-config-warning');
+      const btnContainer = document.getElementById('google-signin-btn');
+
+      window.showAuthModal = function (show) {
+        if (!modal) return;
+        modal.classList.toggle('hidden', !show);
+      };
+
+      async function handleGoogleCredentialResponse(response) {
+        errorEl.classList.add('hidden');
+        try {
+          const res = await fetch(window.GAME_CONFIG.ENDPOINTS.AUTH_GOOGLE, {
+            method: 'POST',
+            credentials: 'include',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ idToken: response.credential })
+          });
+          const data = await res.json();
+          if (!res.ok || !data.success) {
+            errorEl.textContent = data.message || 'Login Google SSO gagal';
+            errorEl.classList.remove('hidden');
+            return;
+          }
+
+          window.AUTH_TOKENS.accessToken = data.accessToken;
+          window.AUTH_TOKENS.refreshToken = data.refreshToken;
+          window.AUTH_TOKENS.playerName = (data.profile && data.profile.playerName) || 'Kurir Google';
+          window.AUTH_TOKENS.email = (data.profile && data.profile.email) || '';
+          window.AUTH_TOKENS.avatarUrl = (data.profile && data.profile.avatarUrl) || '';
+
+          if (data.profile) {
+            applyProfileFromServer(data.profile);
+          } else {
+            await loadSavedGameData();
+          }
+
+          if (typeof window.updateUserAvatarUI === 'function') {
+            window.updateUserAvatarUI();
+          }
+          window.showAuthModal(false);
+          startAuthenticatedGame();
+          if (typeof window.showLoginSuccessAlert === 'function') {
+            window.showLoginSuccessAlert(window.AUTH_TOKENS.playerName);
+          }
+        } catch (err) {
+          errorEl.textContent = 'Tidak dapat terhubung ke server Backend.';
+          errorEl.classList.remove('hidden');
+        }
+      }
+
+      function initGoogleButton() {
+        const clientId = window.GAME_CONFIG && window.GAME_CONFIG.GOOGLE_CLIENT_ID;
+        if (!clientId) {
+          if (warningEl) warningEl.classList.remove('hidden');
+          return;
+        }
+        if (window.google && window.google.accounts && window.google.accounts.id) {
+          window.google.accounts.id.initialize({
+            client_id: clientId,
+            callback: handleGoogleCredentialResponse
+          });
+          window.google.accounts.id.renderButton(btnContainer, {
+            theme: 'filled_black',
+            size: 'large',
+            shape: 'pill',
+            text: 'signin_with',
+            width: 280
+          });
+        } else {
+          setTimeout(initGoogleButton, 200);
+        }
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initGoogleButton);
+      } else {
+        initGoogleButton();
+      }
+
+      // Avatar & Profile Popover Logic
+      const avatarWidget = document.getElementById('user-avatar-widget');
+      const btnAvatar = document.getElementById('btn-user-avatar');
+      const popover = document.getElementById('user-profile-popover');
+      const btnLogout = document.getElementById('btn-logout-account');
+
+      window.updateUserAvatarUI = function () {
+        if (!avatarWidget) return;
+        const name = window.AUTH_TOKENS.playerName || 'Kurir Google';
+        const email = window.AUTH_TOKENS.email || 'Akun Google Terhubung';
+        const avatarUrl = window.AUTH_TOKENS.avatarUrl || '';
+        const initial = name.charAt(0).toUpperCase();
+
+        document.getElementById('user-avatar-short-name').textContent = name;
+        document.getElementById('popover-user-name').textContent = name;
+        document.getElementById('popover-user-email').textContent = email;
+
+        const img1 = document.getElementById('user-avatar-img');
+        const fb1 = document.getElementById('user-avatar-fallback');
+        const img2 = document.getElementById('popover-avatar-img');
+        const fb2 = document.getElementById('popover-avatar-fallback');
+
+        if (avatarUrl) {
+          img1.src = avatarUrl; img1.classList.remove('hidden'); fb1.classList.add('hidden');
+          img2.src = avatarUrl; img2.classList.remove('hidden'); fb2.classList.add('hidden');
+        } else {
+          fb1.textContent = initial; img1.classList.add('hidden'); fb1.classList.remove('hidden');
+          fb2.textContent = initial; img2.classList.add('hidden'); fb2.classList.remove('hidden');
+        }
+
+        avatarWidget.classList.remove('hidden');
+      };
+
+      if (btnAvatar && popover) {
+        btnAvatar.addEventListener('click', (e) => {
+          e.stopPropagation();
+          popover.classList.toggle('hidden');
+        });
+        document.addEventListener('click', (e) => {
+          if (!avatarWidget.contains(e.target)) {
+            popover.classList.add('hidden');
+          }
+        });
+      }
+
+      const logoutModal = document.getElementById('logout-confirm-modal');
+      const btnCancelLogout = document.getElementById('btn-cancel-logout');
+      const btnConfirmLogout = document.getElementById('btn-confirm-logout');
+
+      if (btnLogout && logoutModal) {
+        btnLogout.addEventListener('click', () => {
+          popover.classList.add('hidden');
+          logoutModal.classList.remove('hidden');
+        });
+      }
+
+      if (btnCancelLogout && logoutModal) {
+        btnCancelLogout.addEventListener('click', () => {
+          logoutModal.classList.add('hidden');
+        });
+      }
+
+      if (btnConfirmLogout && logoutModal) {
+        btnConfirmLogout.addEventListener('click', async () => {
+          logoutModal.classList.add('hidden');
+          try {
+            await fetch(window.GAME_CONFIG.ENDPOINTS.AUTH_LOGOUT, {
+              method: 'POST',
+              credentials: 'include',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ refreshToken: window.AUTH_TOKENS.refreshToken || '' })
+            });
+          } catch (e) {}
+
+          window.AUTH_TOKENS = { accessToken: null, refreshToken: null, playerName: null, email: null, avatarUrl: null };
+          avatarWidget.classList.add('hidden');
+          window.showAuthModal(true);
+        });
+      }
+
+      // Login Success Alert (15s auto-close + progress bar + close button)
+      const loginAlert = document.getElementById('login-success-alert');
+      const loginAlertMsg = document.getElementById('login-alert-msg');
+      const loginAlertProgress = document.getElementById('login-alert-progress');
+      const btnCloseLoginAlert = document.getElementById('btn-close-login-alert');
+      let loginAlertTimer = null;
+
+      function hideLoginSuccessAlert() {
+        if (loginAlertTimer) {
+          clearTimeout(loginAlertTimer);
+          loginAlertTimer = null;
+        }
+        if (loginAlert) loginAlert.classList.add('hidden');
+      }
+
+      window.showLoginSuccessAlert = function (playerName) {
+        if (!loginAlert || !loginAlertProgress) return;
+        hideLoginSuccessAlert();
+
+        if (loginAlertMsg) {
+          loginAlertMsg.textContent = `Selamat datang, ${playerName || 'Kurir'}! Data akun berhasil dimuat.`;
+        }
+
+        // Reset progress bar to 100% without transition, then animate to 0% over 15s
+        loginAlertProgress.style.transition = 'none';
+        loginAlertProgress.style.width = '100%';
+        loginAlert.classList.remove('hidden');
+
+        void loginAlertProgress.offsetWidth; // Force reflow
+        loginAlertProgress.style.transition = 'width 15s linear';
+        loginAlertProgress.style.width = '0%';
+
+        loginAlertTimer = setTimeout(hideLoginSuccessAlert, 15000);
+      };
+
+      if (btnCloseLoginAlert) {
+        btnCloseLoginAlert.addEventListener('click', hideLoginSuccessAlert);
+      }
+    })();
+  </script>
 </body>
+
 </html>

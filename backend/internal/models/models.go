@@ -2,13 +2,50 @@ package models
 
 // PlayerProfile merepresentasikan data profil dan progres pemain
 type PlayerProfile struct {
-	PlayerID         string   `json:"playerId"`
-	PlayerName       string   `json:"playerName"`
-	TotalSalary      int      `json:"totalSalary"`
-	CurrentLevel     int      `json:"currentLevel"`
-	EquippedVehicle  string   `json:"equippedVehicle"`
-	PurchasedVehicles []string `json:"purchasedVehicles"`
-	UpdatedTimestamp int64    `json:"updatedTimestamp"`
+	PlayerID             string                 `json:"playerId"`
+	PlayerName           string                 `json:"playerName"`
+	Role                 string                 `json:"role"`
+	Email                string                 `json:"email,omitempty"`
+	AvatarURL            string                 `json:"avatarUrl,omitempty"`
+	TotalSalary          int                    `json:"totalSalary"`
+	CurrentLevel         int                    `json:"currentLevel"`
+	HighestUnlockedLevel int                    `json:"highestUnlockedLevel"`
+	LevelRecords         map[string]interface{} `json:"levelRecords,omitempty"`
+	EquippedVehicle      string                 `json:"equippedVehicle"`
+	PurchasedVehicles    []string               `json:"purchasedVehicles"`
+	UpdatedTimestamp     int64                  `json:"updatedTimestamp"`
+}
+
+// UserAccount menyimpan kredensial login pengguna
+type UserAccount struct {
+	PlayerID     string `json:"playerId"`
+	PlayerName   string `json:"playerName"`
+	PasswordHash string `json:"-"`
+}
+
+// AuthRequest untuk endpoint login & register
+type AuthRequest struct {
+	Username string `json:"username"`
+	Password string `json:"password"`
+}
+
+// GoogleAuthRequest untuk endpoint SSO Google
+type GoogleAuthRequest struct {
+	IDToken string `json:"idToken"`
+}
+
+// RefreshRequest untuk memperbarui access token
+type RefreshRequest struct {
+	RefreshToken string `json:"refreshToken"`
+}
+
+// AuthResponse mengembalikan pasangan JWT Access & Refresh Token beserta profil
+type AuthResponse struct {
+	Success      bool           `json:"success"`
+	Message      string         `json:"message"`
+	AccessToken  string         `json:"accessToken"`
+	RefreshToken string         `json:"refreshToken"`
+	Profile      *PlayerProfile `json:"profile,omitempty"`
 }
 
 // VehicleItem merepresentasikan spesifikasi kendaraan di dealer

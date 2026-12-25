@@ -11,6 +11,11 @@
   padding: 0;
 }
 
+input, textarea {
+  user-select: text;
+  -webkit-user-select: text;
+}
+
 body {
   background-color: #090d16;
   color: #f1f5f9;

@@ -21,7 +21,7 @@ kurir-paket/
 │   ├── nginx.conf                # Konfigurasi Nginx produksi (Gzip, caching, reverse proxy /api/)
 │   └── Dockerfile                # Image Nginx Alpine (<25 MB)
 │
-├── backend/                      # Modul Backend (Game Server & API)
+├── backend/                      # Modul Backend (Go Game Server & API)
 │   ├── cmd/server/
 │   │   └── main.go               # Entry point Go Game Server (Graceful shutdown & static serve)
 │   ├── internal/
@@ -29,13 +29,10 @@ kurir-paket/
 │   │   ├── dispatcher/           # Algoritma penentuan target tanpa duplikasi (Mutex-safe)
 │   │   ├── models/               # Model data struct untuk profil, kargo, & telemetri
 │   │   └── physics/              # Authoritative speed multiplier & anti-cheat validator
-│   ├── server.js                 # Implementasi referensi Node.js (Zero-dependency quickstart)
-│   ├── package.json              # Konfigurasi runtime Node.js
 │   ├── go.mod                    # Modul Go backend
 │   ├── .env.example              # Template variabel lingkungan backend
 │   ├── Dockerfile                # Multi-stage build Go minimalis (~15 MB) & non-root user
-│   ├── Dockerfile.node           # Dockerfile alternatif untuk runtime Node.js
-│   └── README.md                 # Panduan teknis backend
+│   └── README.md                 # Panduan teknis backend Golang
 │
 ├── docs/                         # Dokumentasi Arsitektur, Spesifikasi, & Deployment
 │   ├── ARCHITECTURE.md           # Diagram dan detail pemisahan FE-BE & sistem fisika
@@ -64,21 +61,13 @@ npx serve frontend -p 3000
 ```
 Buka peramban di `http://localhost:3000`.
 
-### 2. Menjalankan Backend
-Pilih salah satu runtime:
-
-**Opsi A: Node.js (Sudah terpasang di sistem)**
-```bash
-cd backend
-node server.js
-```
-Server aktif di `http://localhost:8080`.
-
-**Opsi B: Golang (Kompilasi performa tinggi)**
+### 2. Menjalankan Backend (Golang)
+Pastikan compiler Go terpasang:
 ```bash
 cd backend
 go run cmd/server/main.go
 ```
+Server Game Golang aktif di `http://localhost:8080`.
 
 ---
 

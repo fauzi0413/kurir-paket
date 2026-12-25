@@ -1,37 +1,33 @@
-# Warehouse Express 3D - Backend Services
+# Warehouse Express 3D - Golang Game Server
 
-Modul backend untuk game **Warehouse Express 3D: Connected City**. Menyediakan engine validasi pergerakan anti-cheat, dispatcher acak anti-duplicate berbasis mutex, katalog kendaraan dealer, serta sinkronisasi state pemain.
+Modul backend resmi untuk game **Warehouse Express 3D: Connected City**. Menyediakan engine validasi pergerakan anti-cheat, dispatcher acak anti-duplicate berbasis mutex thread-safe, katalog kendaraan dealer, serta sinkronisasi state profil pemain ke cloud.
 
 ---
 
 ## 🛠️ Tech Stack Backend
 
-Backend ini dirancang dengan dua opsi runtime:
-1. **Golang (Primary/Planned Game Server)**:
-   - High concurrency, zero-allocation memory performance.
-   - Built-in mutex synchronization untuk `Dispatcher.NextTargetHouse`.
-   - Menggunakan `net/http` standard library (Zero external vendor dependencies).
-2. **Node.js (Quickstart / Development Runtime)**:
-   - Runtime yang sudah tersedia langsung di lingkungan developer.
-   - Native HTTP server tanpa perlu `npm install` library pihak ketiga.
+- **Bahasa & Runtime**: **Golang (Go 1.20+)**
+- **Library**: Standar Library `net/http`, `sync`, `encoding/json` (Zero External Vendor Dependencies)
+- **Arsitektur**: Modular (`internal/api`, `internal/dispatcher`, `internal/physics`, `internal/models`)
+- **Fitur Utama**:
+  - High concurrency & ultra-low latency response.
+  - Built-in mutex synchronization untuk `Dispatcher.NextTargetHouse`.
+  - Authoritative physics validator untuk mendeteksi speed hack / pergerakan anomali.
+  - Dynamic CORS header support.
+  - Graceful shutdown handler.
 
 ---
 
 ## 🚀 Cara Menjalankan
 
-### Opsi A: Menggunakan Node.js (Langsung jalan)
+### 1. Menjalankan Langsung (Development)
 Pastikan berada di folder `backend/`:
-```bash
-node server.js
-```
-Server akan aktif di `http://localhost:8080`.
-
-### Opsi B: Menggunakan Golang (Direkomendasikan untuk Production)
-Pastikan compiler Go terpasang:
 ```bash
 go run cmd/server/main.go
 ```
-Atau build binary:
+Server akan aktif di `http://localhost:8080`.
+
+### 2. Kompilasi Binary (Production)
 ```bash
 go build -o bin/server.exe cmd/server/main.go
 ./bin/server.exe
@@ -39,7 +35,7 @@ go build -o bin/server.exe cmd/server/main.go
 
 ---
 
-## 📡 Daftar Endpoint API
+## 📡 Daftar Endpoint REST API (Sesuai docs/API_SPEC.md)
 
 | Method | Endpoint | Keterangan |
 | :--- | :--- | :--- |

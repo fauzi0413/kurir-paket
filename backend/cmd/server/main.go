@@ -24,6 +24,17 @@ func main() {
 
 	// REST API Endpoints
 	mux.HandleFunc("/health", serverHandler.HealthHandler)
+	mux.HandleFunc("/api/v1/auth/register", serverHandler.RegisterHandler)
+	mux.HandleFunc("/api/v1/auth/login", serverHandler.LoginHandler)
+	mux.HandleFunc("/api/v1/auth/google", serverHandler.GoogleLoginHandler)
+	mux.HandleFunc("/api/v1/admin/request-otp", serverHandler.AdminRequestOTPHandler)
+	mux.HandleFunc("/api/v1/admin/verify-otp", serverHandler.AdminVerifyOTPHandler)
+	mux.HandleFunc("/api/v1/admin/players", serverHandler.AdminListPlayersHandler)
+	mux.HandleFunc("/api/v1/admin/players/update", serverHandler.AdminUpdatePlayerHandler)
+	mux.HandleFunc("/api/v1/admin/players/delete", serverHandler.AdminDeletePlayerHandler)
+	mux.HandleFunc("/api/v1/admin/broadcast", serverHandler.AdminBroadcastHandler)
+	mux.HandleFunc("/api/v1/auth/refresh", serverHandler.RefreshHandler)
+	mux.HandleFunc("/api/v1/auth/logout", serverHandler.LogoutHandler)
 	mux.HandleFunc("/api/v1/vehicles", serverHandler.GetVehiclesHandler)
 	mux.HandleFunc("/api/v1/dispatch/next", serverHandler.DispatchNextHandler)
 	mux.HandleFunc("/api/v1/telemetry/verify", serverHandler.TelemetryVerifyHandler)

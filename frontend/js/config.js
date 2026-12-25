@@ -22,17 +22,28 @@
 
   if (injectedApiUrl) {
     resolvedApiBaseUrl = injectedApiUrl;
-  } else if (!isLocalhost) {
-    // Di lingkungan produksi (Vercel, Netlify, Docker Nginx, VPS)
-    // gunakan origin yang sama atau sub-path '/api'
+  } else if (!isLocalhost || window.location.port === '3000' || window.location.port === '80' || window.location.port === '') {
+    // Gunakan origin yang sama (via Nginx reverse proxy /api/) agar HttpOnly Cookie selalu terkirim
     resolvedApiBaseUrl = window.location.origin;
   }
 
   window.GAME_CONFIG = {
     ENV: isLocalhost ? 'development' : 'production',
     API_BASE_URL: resolvedApiBaseUrl,
+    GOOGLE_CLIENT_ID: (window.__ENV__ && window.__ENV__.GOOGLE_CLIENT_ID) || '',
     ENDPOINTS: {
       HEALTH: `${resolvedApiBaseUrl}/health`,
+      AUTH_REGISTER: `${resolvedApiBaseUrl}/api/v1/auth/register`,
+      AUTH_LOGIN: `${resolvedApiBaseUrl}/api/v1/auth/login`,
+      AUTH_GOOGLE: `${resolvedApiBaseUrl}/api/v1/auth/google`,
+      ADMIN_REQUEST_OTP: `${resolvedApiBaseUrl}/api/v1/admin/request-otp`,
+      ADMIN_VERIFY_OTP: `${resolvedApiBaseUrl}/api/v1/admin/verify-otp`,
+      ADMIN_PLAYERS: `${resolvedApiBaseUrl}/api/v1/admin/players`,
+      ADMIN_PLAYER_UPDATE: `${resolvedApiBaseUrl}/api/v1/admin/players/update`,
+      ADMIN_PLAYER_DELETE: `${resolvedApiBaseUrl}/api/v1/admin/players/delete`,
+      ADMIN_BROADCAST: `${resolvedApiBaseUrl}/api/v1/admin/broadcast`,
+      AUTH_REFRESH: `${resolvedApiBaseUrl}/api/v1/auth/refresh`,
+      AUTH_LOGOUT: `${resolvedApiBaseUrl}/api/v1/auth/logout`,
       VEHICLES: `${resolvedApiBaseUrl}/api/v1/vehicles`,
       DISPATCH_NEXT: `${resolvedApiBaseUrl}/api/v1/dispatch/next`,
       TELEMETRY_VERIFY: `${resolvedApiBaseUrl}/api/v1/telemetry/verify`,

@@ -2,9 +2,11 @@
 
 Dokumen ini memuat spesifikasi endpoint REST API untuk integrasi antara Frontend Game dan Backend Game Server.
 
-- **Base URL Lokal**: `http://localhost:8080`
+- **Base URL Lokal**: `http://localhost:8080` (atau via Nginx Proxy `http://localhost:3000`)
 - **Header Standar**: `Content-Type: application/json`
-- **CORS**: Didukung (`Access-Control-Allow-Origin: *`)
+- **Autentikasi**: `Authorization: Bearer <accessToken>` (JWT HS256) + `HttpOnly` Cookie `refresh_token` (`credentials: 'include'`)
+- **Database**: Neon PostgreSQL (GORM ORM)
+- **CORS**: Didukung (`Access-Control-Allow-Credentials: true`)
 
 ---
 
@@ -184,3 +186,39 @@ Mengambil daftar skor dan pencapaian tertinggi.
   }
 ]
 ```
+
+---
+
+## 8. Autentikasi & Session (JWT + HttpOnly Cookie)
+
+### A. Login Google SSO
+- **URL**: `/api/v1/auth/google`
+- **Method**: `POST`
+- **Request Body**: `{ "idToken": "<google_credential_jwt>" }`
+- **Response `200 OK`**: Mengembalikan `accessToken` (15m), `refreshToken` (juga diset sebagai `HttpOnly` cookie `refresh_token`), dan `profile` pemain (`role: "player"`).
+
+### B. Refresh Access Token
+- **URL**: `/api/v1/auth/refresh`
+- **Method**: `POST`
+- **Auth**: Membaca `HttpOnly` cookie `refresh_token` (atau body `{ "refreshToken": "..." }`).
+- **Response `200 OK`**: Mengembalikan `accessToken` baru, merotasi `refresh_token`, dan mengembalikan `profile`.
+
+### C. Logout
+- **URL**: `/api/v1/auth/logout`
+- **Method**: `POST`
+- **Response `200 OK`**: Mencabut `refresh_token` di database dan menghapus cookie.
+
+---
+
+## 9. Admin Portal & Broadcast (Role: `admin`)
+
+Seluruh endpoint manajemen admin di bawah ini wajib menyertakan header `Authorization: Bearer <accessToken>` dengan klaim `role: "admin"`.
+
+| Method | Endpoint | Keterangan |
+| :--- | :--- | :--- |
+| `POST` | `/api/v1/admin/request-otp` | Mengirim kode OTP 6 digit (berlaku 24 jam) ke email admin (`ADMIN_EMAIL`) via SMTP |
+| `POST` | `/api/v1/admin/verify-otp` | Memverifikasi `{ "email", "code" }` dan menerbitkan JWT `role: "admin"` |
+| `GET` | `/api/v1/admin/players` | Mengambil seluruh daftar pemain dari Neon PostgreSQL |
+| `POST` | `/api/v1/admin/players/update` | Memperbarui `role`, `currentLevel`, dan `totalSalary` pemain |
+| `POST` | `/api/v1/admin/players/delete` | Menghapus data pemain berdasarkan `playerId` |
+| `POST` | `/api/v1/admin/broadcast` | Mengirim email broadcast (`{ "subject", "message" }`) ke seluruh email user terdaftar |

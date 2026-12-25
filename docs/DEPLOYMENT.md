@@ -10,7 +10,7 @@ Dokumen ini menjelaskan tata cara mendistribusikan (*deployment*) game **Warehou
 graph LR
     subgraph Opsi1 ["Opsi 1: Decoupled Cloud (Rekomendasi)"]
         F1["Frontend di Vercel / Netlify<br/>(Global CDN)"]
-        B1["Backend di Railway / Render<br/>(Go / Node.js)"]
+        B1["Backend di Railway / Render<br/>(Golang)"]
         F1 -- "HTTPS REST API" --> B1
     end
 
@@ -45,9 +45,8 @@ Strategi paling efisien, hemat biaya (tersedia tier gratis), dan memiliki latens
 1. Buat proyek baru di [Railway](https://railway.app) atau [Render](https://render.com).
 2. Pilih opsi **Deploy from GitHub repo**, lalu atur:
    - **Root Directory**: `backend`
-   - **Build Command (Go)**: `go build -o server cmd/server/main.go`
-   - **Start Command (Go)**: `./server`
-   - *(Atau jika memilih Node.js: `node server.js`)*
+   - **Build Command**: `go build -o server cmd/server/main.go`
+   - **Start Command**: `./server`
 3. Tambahkan Environment Variable di dashboard:
    - `PORT`: `8080` (atau port dinamis dari platform)
    - `ENVIRONMENT`: `production`

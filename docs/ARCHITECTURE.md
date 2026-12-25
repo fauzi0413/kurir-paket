@@ -8,32 +8,34 @@ Dokumen ini menjelaskan struktur arsitektur sistem game **Warehouse Express 3D**
 
 ```mermaid
 graph TD
-    subgraph Frontend ["Client: Frontend (Three.js & Web Audio)"]
-        UI["HUD & Modals (HTML5/Tailwind/CSS)"]
+    subgraph Frontend ["Client: Frontend (Three.js, Nginx & Web Audio)"]
+        UI["HUD, Google SSO & Admin Portal (/admin)"]
         Loop["Game Loop (requestAnimationFrame)"]
         Physics["Client Physics & Raycast Surface"]
         Render["Three.js Scene & Camera Controller"]
         Audio["Web Audio Synthesizer (SoundEngine)"]
-        Storage["LocalStorage (Offline Fallback)"]
+        AuthMem["In-Memory JWT + HttpOnly Cookie"]
     end
 
-    subgraph Backend ["Server: Game Server (Go / Node.js)"]
-        API["REST API Router"]
+    subgraph Backend ["Server: Game Server (Golang + GORM)"]
+        API["REST API Router & Role Guard"]
+        Auth["JWT HS256, Google SSO & Email OTP"]
         Dispatcher["Mutex-Safe Anti-Duplicate Dispatcher"]
         AntiCheat["Authoritative Physics Validator"]
-        DB["Player State & Leaderboard Store"]
+        DB[("Neon PostgreSQL (GORM)")]
     end
 
     UI --> Loop
     Loop --> Physics
     Physics --> Render
     Loop --> Audio
-    Loop --> Storage
+    UI --> AuthMem
 
+    AuthMem -- "POST /api/v1/auth/google & /refresh" --> Auth
     Loop -- "POST /api/v1/dispatch/next" --> Dispatcher
     Loop -- "POST /api/v1/telemetry/verify" --> AntiCheat
     Loop -- "POST /api/v1/player/save" --> DB
-    DB -- "GET /api/v1/player/load" --> Storage
+    DB -- "GET /api/v1/player/load" --> AuthMem
 ```
 
 ---
